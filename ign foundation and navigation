@@ -1,0 +1,7 @@
+ package-lock.json         |  78 [32m+++++++++++++++++++++++++++++++[m
+ package.json              |   2 [32m+[m
+ src/App.css               | 108 [32m++++++++++++++++++++++++++++++++++++++[m[31m-----[m
+ src/App.js                |  45 [32m++++++++++++++[m[31m----[m
+ src/components/Navbar.css | 115 [32m++++++++++++++++++++++++++++++++++++++[m[31m--------[m
+ src/components/Navbar.js  |  67 [32m++++++++++++++++++++++[m[31m-----[m
+ 6 files changed, 365 insertions(+), 50 deletions(-)

@@ -1,28 +1,112 @@
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #0f0f0f;
-  color: #f0f0f0;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0c0f16;
+  --bg-secondary: #121722;
+  --bg-card: #171e2b;
+  --accent: #18bdf2;
+  --accent-soft: rgba(24, 189, 242, 0.12);
+  --text-primary: #f5f7fb;
+  --text-secondary: #a5adba;
+  --border: rgba(255, 255, 255, 0.09);
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
 .App {
-  text-align: center;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
 }
 
 section {
-  padding: 100px 20px;
-  border-bottom: 1px solid #333;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 100px 28px;
+  border-bottom: 1px solid var(--border);
 }
 
 h1, h2 {
-  color: #00bfff;
-  margin-bottom: 20px;
+  color: var(--text-primary);
 }
 
 p {
-  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.page-content {
+  min-height: calc(100vh - 76px);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 21px;
+  background: var(--accent);
+  color: #071018;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+}
+
+.not-found {
   max-width: 800px;
-  margin: 0 auto;
-  line-height: 1.6;
+  margin: auto;
+  padding: 120px 25px;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (max-width: 760px) {
+  section {
+    padding: 75px 22px;
+  }
 }
