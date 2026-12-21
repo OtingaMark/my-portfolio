@@ -1,25 +1,23 @@
-import React from 'react';
-import './Contact.css';
-
-function Contact() {
+import { Link } from "react-router-dom";
+import { Socials } from "./Home";
+import "./Contact.css";
+export const email = "otingamark@gmail.com";
+export default function Contact() {
   return (
-    <section id="contact">
-      <h2>Contact Me</h2>
-      <p>Email: <a href="mailto:otingamark@gmail.com">otingamark@gmail.com</a></p>
-
-      <div className="social-icons">
-        <a href="https://www.linkedin.com/in/mark-otinga" target="_blank" rel="noreferrer">
-          <i className="fab fa-linkedin"></i>
-        </a>
-        <a href="https://github.com/OtingaMark" target="_blank" rel="noreferrer">
-          <i className="fab fa-github"></i>
-        </a>
-        <a href="https://instagram.com/o_o._mark" target="_blank" rel="noreferrer">
-          <i className="fab fa-instagram"></i>
-        </a>
-      </div>
+    <section>
+      <small>Contact</small>
+      <h1>Let’s talk.</h1>
+      <p>
+        Send me a question, suggest a project or tell me where you could use
+        another pair of hands.
+      </p>
+      <a className="email" href={"mailto:" + email}>
+        {email}
+      </a>
+      <Socials />
+      <Link className="primary-button" to="/collaborate">
+        Start a project inquiry →
+      </Link>
     </section>
   );
 }
-
-export default Contact;
