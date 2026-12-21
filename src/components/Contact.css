@@ -1,17 +1,5 @@
-.social-icons {
-  margin-top: 20px;
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-}
-
-.social-icons a {
-  color: #00bfff;
-  font-size: 1.8rem;
-  transition: transform 0.3s, color 0.3s;
-}
-
-.social-icons a:hover {
-  transform: scale(1.2);
-  color: #ff4081;
+.email {
+  font-size: clamp(1rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }

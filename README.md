@@ -1,70 +1,21 @@
-# Getting Started with Create React App
+﻿# Mark Otinga | Developer portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React 19, React Router 7, Lucide and Create React App. Tested with Node 24.
 
-## Available Scripts
+## Setup
 
-In the project directory, you can run:
+Run npm ci then npm start. Open http://localhost:3000.
 
-### `npm start`
+- npm test -- --watchAll=false --runInBand runs navigation, filters and draft tests.
+- npm run build creates build/. Serve at the domain root with unknown routes rewritten to index.html.
+- npm audit lists advisories. Review react-scripts before deployment. Recheck the Jest mapping for react-router/dom when updating the runner.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Content
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+src/App.js handles routing and titles. Shared styles live in src/App.css. Edit pages in src/components. Home uses src/assets/profile.jpg and the Cards export from Projects.js. Update project categories and completion flags there. Replace null entries in TafutaWorks.js with approved material. Experience.js distinguishes simulations from employment.
 
-### `npm test`
+## Inquiries
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Collaborate.js validates fields and prepares a mailto link. Visitors must send it themselves. Long drafts use copy to avoid URL limits. Clipboard access may require HTTPS. Manual selection works offline once loaded.
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+For Laravel, replace draft preparation in submit with an API request using stable field keys. Validate and rate-limit on the server. Preserve input on errors and only report success after confirmation. The hidden field alone cannot stop spam. No server or persistence is included.
