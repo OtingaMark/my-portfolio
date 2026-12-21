@@ -1,8 +1,8 @@
 :root {
-  --bg-primary: #0c0f16;
+  --bg-primary: #080b10;
   --bg-secondary: #121722;
   --bg-card: #171e2b;
-  --accent: #18bdf2;
+  --accent: #46d8ff;
   --accent-soft: rgba(24, 189, 242, 0.12);
   --text-primary: #f5f7fb;
   --text-secondary: #a5adba;
@@ -16,6 +16,7 @@
 }
 
 html {
+  scroll-padding-top: 88px;
   scroll-behavior: smooth;
 }
 
@@ -92,6 +93,7 @@ p {
 }
 
 .primary-button:hover {
+  box-shadow: 0 8px 32px #008aff40;
   transform: translateY(-3px);
 }
 

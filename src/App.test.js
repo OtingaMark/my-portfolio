@@ -4,6 +4,9 @@ test("homepage interests and project and collaboration actions", () => {
   window.history.replaceState({}, "", "/");
   render(<App />);
   expect(screen.getByText("Strathmore University")).toBeVisible();
+  const cv = screen.getByRole("link", { name: "Download CV" });
+  expect(cv).toHaveAttribute("download");
+  expect(cv).toHaveAttribute("href", "/Mark-Otinga-CV.pdf");
   for (const [name, copy] of [
     ["AI & data", /CatBoost.*HealthAware/],
     ["Quality assurance", /reproduce bugs/],
