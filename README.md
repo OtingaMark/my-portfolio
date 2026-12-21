@@ -12,7 +12,7 @@ Run npm ci then npm start. Open http://localhost:3000.
 
 ## Content
 
-src/App.js handles routing and titles. Shared styles live in src/App.css. Edit pages in src/components. Home uses src/assets/profile.jpg and the Cards export from Projects.js. Update project categories and completion flags there. Replace null entries in TafutaWorks.js with approved material. Experience.js distinguishes simulations from employment.
+src/App.js handles routing and titles. Shared styles live in src/App.css. Edit pages in src/components. Home uses src/assets/profile.jpg and the Cards export from Projects.js. Update project groups, categories and technologies in src/components/projectData.js. The first three completed projects appear on the homepage. Replace null entries in TafutaWorks.js with approved material. Experience.js distinguishes simulations from employment.
 
 ## Inquiries
 

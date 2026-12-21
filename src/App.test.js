@@ -45,15 +45,49 @@ test("menu, page navigation and project filters", () => {
     expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
   }
   for (const [name, count] of [
-    ["Web", 2],
-    ["Mobile", 1],
+    ["Web", 4],
+    ["Mobile", 4],
     ["Backend", 1],
-    ["AI & data", 1],
-    ["All", 5],
+    ["AI & data", 2],
+    ["Algorithms", 2],
+    ["Desktop", 1],
+    ["Systems", 1],
+    ["All", 15],
   ]) {
     fireEvent.click(screen.getByRole("button", { name }));
     expect(screen.getAllByRole("article")).toHaveLength(count);
   }
+});
+test("catalogue uses current repositories, status labels and combined filters", () => {
+  window.history.replaceState({}, "", "/projects");
+  render(<App />);
+  for (const [name, repo] of [
+    ["ConnectU", "ConnectU-Full"],
+    ["SkillX", "skillx"],
+    ["HealthAware", "SemProject_MLEngine"],
+    ["Kifuko", "Kifuko"],
+  ]) {
+    const link = screen.getByRole("link", { name: "GitHub for " + name });
+    expect(link).toHaveAttribute(
+      "href",
+      "https://github.com/OtingaMark/" + repo,
+    );
+    expect(link.closest("article")).toHaveTextContent(
+      name === "Kifuko" ? "In development" : "Completed",
+    );
+  }
+  expect(screen.getByText("development2")).toHaveAttribute(
+    "href",
+    "https://github.com/OtingaMark/skillx/tree/development2",
+  );
+  fireEvent.change(screen.getByLabelText("Technology"), {
+    target: { value: "Firebase" },
+  });
+  expect(screen.getAllByRole("article")).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", { name: "Backend" }));
+  expect(screen.getByRole("status")).toHaveTextContent("No projects");
+  fireEvent.click(screen.getByText("Clear filters"));
+  expect(screen.getAllByRole("article")).toHaveLength(15);
 });
 test("draft validates fields, escapes email content and resets after edits", () => {
   window.history.replaceState({}, "", "/collaborate?topic=TafutaWorks");

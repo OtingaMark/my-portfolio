@@ -1,118 +1,146 @@
 import { useState } from "react";
-import {
-  Activity,
-  Wallet,
-  Users,
-  Repeat,
-  Code,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { groups } from "./projectData";
+import "./Projects.css";
 
-const work = [
-  [
-    "HealthAware",
-    "AI & data",
-    "Python · CatBoost · Machine learning",
-    "A diabetes classification study using 11 non-invasive features from 6,001 NHANES participants.",
-    "I compared recall and F1 scores by class and used confusion matrices to see which groups the model mixed up. Educational screening prototype only. It cannot diagnose diabetes.",
-    "SemProject_MLEngine",
-    Activity,
-    true,
-  ],
-  [
-    "Kifuko",
-    "Backend",
-    "C# · .NET",
-    "A savings app that keeps money for different goals in named pockets.",
-    "The pocket manager creates, lists and retrieves pockets by name. It checks transfer requests and returns a result for each operation.",
-    "Kifuko",
-    Wallet,
-  ],
-  [
-    "ConnectU",
-    "Web",
-    "PHP · Laravel · MySQL · Tailwind CSS",
-    "A peer-learning platform for students looking for study partners.",
-    "The project includes student profiles. The goal is to connect classmates by course units, year of study, availability and shared interests.",
-    "ConnectU",
-    Users,
-  ],
-  [
-    "SkillX",
-    "Mobile",
-    "Kotlin · Android · Ktor",
-    "A Shipaton project exploring how people could earn points by teaching and spend them on lessons.",
-    "Architecture work includes an Android app, a shared module for Kotlin Multiplatform and a Ktor server.",
-    "skillx",
-    Repeat,
-  ],
-  [
-    "Personal portfolio",
-    "Web",
-    "React · JavaScript · CSS",
-    "A place to explore my software projects and propose a collaboration.",
-    "Reusable project cards, category filters and a local email draft keep the site useful without a database.",
-    "my-portfolio",
-    Code,
-    true,
-  ],
-];
-export function Cards({ items = work.slice(0, 3) }) {
+const all = groups.flatMap((group) => group.projects);
+const categories = ["All", ...new Set(all.map((item) => item.category))];
+const technologies = [...new Set(all.flatMap((item) => item.stack))].sort(
+  (a, b) => a.localeCompare(b),
+);
+function Source({ repo, label = "GitHub", name }) {
   return (
-    <div className="grid">
-      {items.map(([name, type, stack, summary, detail, repo, Icon]) => (
-        <article key={name}>
-          <div className="row">
-            <Icon size={30} />
-            <small>{type}</small>
-          </div>
-          <h2>{name}</h2>
-          <span>{stack}</span>
-          <p>{summary}</p>
-          <details>
-            <summary>Project details</summary>
-            <p>{detail}</p>
-          </details>
-          <a href={"https://github.com/OtingaMark/" + repo}>
-            GitHub <ArrowUpRight size={16} />
-          </a>
-        </article>
-      ))}
+    <a
+      aria-label={label + " for " + name}
+      href={"https://github.com/OtingaMark/" + repo}
+    >
+      {label}
+      <ArrowUpRight size={16} />
+    </a>
+  );
+}
+export function Cards({
+  items = groups[0].projects.slice(0, 3),
+  status = "Completed",
+  heading: Heading = "h3",
+}) {
+  return (
+    <div className="grid catalogue">
+      {items.map(
+        ({
+          name,
+          category,
+          stack,
+          summary,
+          detail,
+          repo,
+          icon: Icon,
+          server,
+          branch,
+        }) => (
+          <article key={repo} data-status={status}>
+            <div className="row">
+              <Icon size={28} />
+              <small>{category}</small>
+            </div>
+            <Heading>{name}</Heading>
+            {["Completed", "In development"].includes(status) && (
+              <strong className="project-status">{status}</strong>
+            )}
+            <p>{summary}</p>
+            <ul>
+              {stack.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+            <details>
+              <summary>Project details</summary>
+              <p>{detail}</p>
+            </details>
+            <div className="sources">
+              <Source
+                name={name}
+                repo={repo}
+                label={server ? "GitHub client" : "GitHub"}
+              />
+              {server && (
+                <Source name={name} repo={server} label="GitHub server" />
+              )}
+              {branch && (
+                <Source
+                  name={name}
+                  repo={repo + "/tree/" + branch}
+                  label={branch}
+                />
+              )}
+            </div>
+          </article>
+        ),
+      )}
     </div>
   );
 }
 export default function Projects() {
-  const [filter, set] = useState("All");
+  const [category, setCategory] = useState("All");
+  const [tech, setTech] = useState("");
+  const visible = groups
+    .map(({ label, projects }) => ({
+      label,
+      items: projects.filter(
+        (item) =>
+          (category === "All" || item.category === category) &&
+          (!tech || item.stack.includes(tech)),
+      ),
+    }))
+    .filter((group) => group.items.length);
+  const count = visible.reduce((total, group) => total + group.items.length, 0);
   return (
     <section>
       <small>Portfolio</small>
       <h1>Projects</h1>
-      <div className="actions">
-        {["All", ...new Set(work.map((item) => item[1]))].map((type) => (
-          <button
-            key={type}
-            aria-pressed={filter === type}
-            onClick={() => set(type)}
-          >
-            {type}
-          </button>
-        ))}
+      <div className="project-filters">
+        <div className="actions" role="group" aria-label="Project category">
+          {categories.map((type) => (
+            <button
+              key={type}
+              aria-pressed={category === type}
+              onClick={() => setCategory(type)}
+            >
+              {type}
+            </button>
+          ))}
+        </div>
+        <label>
+          Technology
+          <select value={tech} onChange={(e) => setTech(e.target.value)}>
+            <option value="">All technologies</option>
+            {technologies.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
       </div>
-      <div aria-live="polite">
-        {["Completed work", "In development"].map((title, i) => {
-          const items = work.filter(
-            (item) =>
-              (filter === "All" || item[1] === filter) &&
-              Boolean(item[7]) === (i === 0),
-          );
-          return items.length ? (
-            <div key={title}>
-              <h2>{title}</h2>
-              <Cards items={items} />
-            </div>
-          ) : null;
-        })}
-      </div>
+      <p role="status">
+        {count
+          ? count + (count === 1 ? " project shown" : " projects shown")
+          : "No projects match these filters."}
+      </p>
+      {!visible.length && (
+        <button
+          onClick={() => {
+            setCategory("All");
+            setTech("");
+          }}
+        >
+          Clear filters
+        </button>
+      )}
+      {visible.map(({ label, items }) => (
+        <div className="project-group" key={label}>
+          <h2>{label}</h2>
+          <Cards status={label} items={items} />
+        </div>
+      ))}
     </section>
   );
 }
