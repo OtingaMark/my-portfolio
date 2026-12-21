@@ -16,46 +16,64 @@ export function Socials() {
     </div>
   );
 }
+const interests = {
+  Software:
+    "I build practical tools, from savings pockets in Kifuko to student profiles in ConnectU.",
+  "AI & data":
+    "I use Python and CatBoost to explore where HealthAware’s diabetes classification model makes mistakes.",
+  "Quality assurance":
+    "I explore how apps behave, reproduce bugs and document what went wrong with screenshots and screencasts.",
+};
+
 export default function Home() {
-  const [index, set] = useState(0);
+  const [focus, setFocus] = useState("Software");
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (
+      paused ||
       !window.matchMedia ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const timer = setInterval(() => set((n) => n + 1), 3500);
-    const stop = setTimeout(() => clearInterval(timer), 10600);
-    return () => {
-      clearInterval(timer);
-      clearTimeout(stop);
-    };
-  }, []);
+    const timers = ["AI & data", "Quality assurance", "Software"].map(
+      (name, i) => setTimeout(() => setFocus(name), (i + 1) * 6500),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [paused]);
   return (
     <>
       <section className="hero">
         <div>
-          <small>
-            Software Developer | AI &amp; Data Projects | Quality Assurance
-          </small>
+          <small className="role">Software Developer</small>
           <h1>
             Mark Otinga<span>.</span>
           </h1>
-          <h2 key={index}>
-            I{" "}
-            {
-              [
-                "build practical software",
-                "explore patterns in data",
-                "test how apps behave",
-              ][index % 3]
-            }
-            .
-          </h2>
           <p>
-            I’m an Informatics and Computer Science student at Strathmore
-            University. I like exploring new technology through everyday
-            problems, from saving for a goal to finding a study partner.
+            I’m an Informatics and Computer Science student at{" "}
+            <strong>Strathmore University</strong>.
+          </p>
+          <div
+            className="interests"
+            role="group"
+            aria-label="Explore my interests"
+            onFocus={() => setPaused(true)}
+            onPointerEnter={() => setPaused(true)}
+          >
+            {Object.keys(interests).map((name) => (
+              <button
+                key={name}
+                aria-pressed={focus === name}
+                onClick={() => {
+                  setPaused(true);
+                  setFocus(name);
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p className="interest-copy" aria-live={paused ? "polite" : "off"}>
+            <span key={focus}>{interests[focus]}</span>
           </p>
           <div className="actions">
             <Link className="primary-button" to="/projects">

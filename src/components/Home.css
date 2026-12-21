@@ -3,15 +3,47 @@
   grid-template-columns: 1.6fr 1fr;
   align-items: center;
   gap: 6%;
-  padding-block: clamp(64px, 8vw, 118px);
+  padding-block: clamp(40px, 5vw, 76px);
+  background: radial-gradient(ellipse at 78% 48%, #18bdf210, transparent 52%);
 }
 .hero h1 {
   font-size: clamp(3rem, 7vw, 6.4rem);
   margin: 22px 0 0;
 }
-.hero h2 {
-  animation: rise 0.4s both;
-  margin: 12px 0;
+.hero .role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero .role::before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: currentColor;
+}
+.hero strong {
+  color: var(--text-primary);
+}
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 28px;
+}
+.interests button {
+  font-size: 0.875rem;
+  padding: 10px 12px;
+  border-radius: 24px;
+  transition:
+    background 200ms,
+    border-color 200ms;
+}
+.interest-copy {
+  display: grid;
+  min-height: 5.4em;
+}
+.interest-copy span {
+  animation: rise 300ms both;
 }
 .hero p {
   max-width: 55ch;
@@ -50,7 +82,24 @@
   .portrait {
     width: 155px;
   }
-  .hero h2 {
-    min-height: 2.5em;
+  .hero .actions {
+    gap: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .hero {
+    gap: 16px;
+    padding-block: 28px;
+  }
+  .portrait {
+    width: 112px;
+  }
+  .hero .primary-button,
+  .hero .secondary {
+    width: 100%;
+    justify-content: center;
+  }
+  .interest-copy {
+    min-height: 7.2em;
   }
 }

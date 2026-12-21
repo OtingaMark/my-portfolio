@@ -1,5 +1,25 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
+test("homepage interests and project and collaboration actions", () => {
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  expect(screen.getByText("Strathmore University")).toBeVisible();
+  for (const [name, copy] of [
+    ["AI & data", /CatBoost.*HealthAware/],
+    ["Quality assurance", /reproduce bugs/],
+    ["Software", /savings pockets/],
+  ]) {
+    const button = screen.getByRole("button", { name });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(copy)).toBeVisible();
+  }
+  fireEvent.click(screen.getByText("View My Projects"));
+  expect(window.location.pathname).toBe("/projects");
+  fireEvent.click(screen.getByText("Home"));
+  fireEvent.click(screen.getByText("Work With Me"));
+  expect(screen.getByLabelText("Project title")).toBeVisible();
+});
 test("menu, page navigation and project filters", () => {
   window.history.replaceState({}, "", "/");
   render(<App />);
