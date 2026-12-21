@@ -1,0 +1,208 @@
+import {
+  Activity,
+  Wallet,
+  Users,
+  Repeat,
+  Code,
+  Landmark,
+  MapPin,
+  Network,
+  Menu,
+  MessageCircle,
+  Binary,
+  Cpu,
+  Coffee,
+  Map,
+} from "lucide-react";
+
+export const groups = [
+  {
+    label: "Completed",
+    projects: [
+      {
+        name: "ConnectU",
+        category: "Web",
+        stack: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
+        repo: "ConnectU-Full",
+        icon: Users,
+        summary:
+          "A student peer-learning platform for finding study partners and connecting with classmates.",
+        detail:
+          "Student profiles feed a peer-matching system that compares course information. Students can explore matches and message one another.",
+      },
+      {
+        name: "SkillX",
+        category: "Mobile",
+        stack: [
+          "Kotlin",
+          "Kotlin Multiplatform",
+          "Ktor",
+          "Compose Multiplatform",
+          "Firebase",
+        ],
+        repo: "skillx",
+        icon: Repeat,
+        summary:
+          "A skill-exchange project built around a simple idea. Students earn points by teaching and use them to learn from others.",
+        detail:
+          "The development2 branch separates the shared Kotlin and Compose code from the Ktor server. It includes Firebase integration and models for points and lessons.",
+        branch: "development2",
+      },
+      {
+        name: "HealthAware",
+        category: "AI & data",
+        stack: ["Python", "CatBoost", "Jupyter"],
+        repo: "SemProject_MLEngine",
+        icon: Activity,
+        summary:
+          "A diabetes classification study using 11 non-invasive features from 6,001 NHANES participants. This educational screening model cannot diagnose diabetes.",
+        detail:
+          "I compared recall and F1 scores by class and used confusion matrices to see which groups the model mixed up.",
+      },
+      {
+        name: "Personal portfolio",
+        category: "Web",
+        stack: ["React", "JavaScript", "CSS"],
+        repo: "my-portfolio",
+        icon: Code,
+        summary:
+          "A responsive portfolio for exploring my software projects and proposing collaborations.",
+        detail:
+          "React Router handles navigation. The inquiry form prepares an email draft locally.",
+      },
+    ],
+  },
+  {
+    label: "In development",
+    projects: [
+      {
+        name: "Kifuko",
+        category: "Backend",
+        stack: ["C#", ".NET"],
+        repo: "Kifuko",
+        icon: Wallet,
+        summary:
+          "A smart savings app that separates money into named pockets for different goals.",
+        detail:
+          "The pocket manager creates, lists and retrieves pockets by name. It validates transfers and returns an operation result.",
+      },
+    ],
+  },
+  {
+    label: "Coursework and technical exercises",
+    projects: [
+      {
+        name: "CommBank Goal Tracker",
+        category: "Web",
+        stack: ["React", "Redux", "TypeScript", "C#", ".NET", "MongoDB"],
+        repo: "CommBank-Web",
+        server: "CommBank-Server",
+        icon: Landmark,
+        summary:
+          "A Forage software engineering simulation extending an existing savings goal tracker.",
+        detail:
+          "The React client manages goals in Redux. The .NET server includes goal services, controllers and tests.",
+      },
+      {
+        name: "Campus Explorer",
+        category: "Mobile",
+        stack: ["Kotlin", "Android", "Firebase", "Google Maps"],
+        repo: "CampusExplorer",
+        icon: MapPin,
+        summary:
+          "An Android teaching app connecting a list of places to a campus map.",
+        detail:
+          "The exercises cover Firestore records, map markers, weather requests and broadcast receivers.",
+      },
+      {
+        name: "Autonomous Trailer Agent",
+        category: "AI & data",
+        stack: ["Python", "Jupyter"],
+        repo: "KnowledgeEngineering",
+        icon: Network,
+        summary:
+          "A group knowledge engineering exercise modelling roads for a trailer agent.",
+        detail:
+          "The notebook represents distances between towns and updates road status and traffic conditions.",
+      },
+      {
+        name: "Android Menus",
+        category: "Mobile",
+        stack: ["Kotlin", "Android"],
+        repo: "AndroidMenus",
+        icon: Menu,
+        summary: "A Kotlin exercise comparing Android menu interactions.",
+        detail:
+          "The activity handles options menu selections and registers contextual actions.",
+      },
+      {
+        name: "Compose Chat UI",
+        category: "Mobile",
+        stack: ["Kotlin", "Android", "Jetpack Compose"],
+        repo: "ComposeTutorial",
+        icon: MessageCircle,
+        summary: "A chat screen built from reusable Compose components.",
+        detail:
+          "The exercise separates the header, message data and individual chat bubbles.",
+      },
+      {
+        name: "Search and graph algorithms",
+        category: "Algorithms",
+        stack: ["Python"],
+        repo: "classwork",
+        icon: Binary,
+        summary: "Python coursework on searching and shortest paths.",
+        detail:
+          "The examples include binary search and Dijkstra’s algorithm with a priority queue.",
+      },
+      {
+        name: "Operating systems lab",
+        category: "Systems",
+        stack: ["Zig", "Python"],
+        repo: "os-lab4",
+        icon: Cpu,
+        summary:
+          "Operating systems exercises combining simulation and data analysis.",
+        detail:
+          "The repository includes Zig memory simulation code and Python scripts for plotting CSV results.",
+      },
+      {
+        name: "Python refresher",
+        category: "Algorithms",
+        stack: ["Python", "Jupyter"],
+        repo: "Python-DSA",
+        icon: Code,
+        summary: "A practical notebook for revisiting Python fundamentals.",
+        detail:
+          "Exercises use input, arithmetic and conversion constants to calculate durations and volumes.",
+      },
+    ],
+  },
+  {
+    label: "Experiments and archived work",
+    projects: [
+      {
+        name: "School Finder",
+        category: "Web",
+        stack: ["JavaScript", "React", "Leaflet"],
+        repo: "school-finder",
+        icon: Map,
+        summary:
+          "A map-based experiment exploring how to search for schools by location.",
+        detail:
+          "The interface combines a location search with a React Leaflet map, markers and popups.",
+      },
+      {
+        name: "Drinks ordering system",
+        category: "Desktop",
+        stack: ["Java", "Swing", "SQL"],
+        repo: "drinksproject",
+        icon: Coffee,
+        summary:
+          "A desktop exploration of drink orders and stock across branches.",
+        detail:
+          "The Java project includes a client order handler and a Swing dashboard with SQL queries for stock and sales.",
+      },
+    ],
+  },
+];
