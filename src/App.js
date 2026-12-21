@@ -1,3 +1,4 @@
+import Collaborate from "./components/Collaborate";
 import { useEffect, useRef } from "react";
 import {
   BrowserRouter,
@@ -23,7 +24,7 @@ const pages = {
   "/experience": Experience,
   "/tafutaworks": TafutaWorks,
   "/contact": Contact,
-  "/collaborate": Contact,
+  "/collaborate": Collaborate,
 };
 function Content() {
   const { pathname } = useLocation();

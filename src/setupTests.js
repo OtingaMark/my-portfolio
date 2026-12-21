@@ -1,3 +1,3 @@
-import {TextEncoder,TextDecoder} from 'util'
-import '@testing-library/jest-dom'
-Object.assign(global,{TextEncoder,TextDecoder,scrollTo:jest.fn()})
+import { TextEncoder, TextDecoder } from "util";
+import "@testing-library/jest-dom";
+Object.assign(global, { TextEncoder, TextDecoder, scrollTo: jest.fn() });
