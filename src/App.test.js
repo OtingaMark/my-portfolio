@@ -96,6 +96,26 @@ test("catalogue uses current repositories, status labels and combined filters", 
   fireEvent.click(screen.getByText("Clear filters"));
   expect(screen.getAllByRole("article")).toHaveLength(15);
 });
+test("networking inquiries omit project fields and clear old drafts when switching intent", () => {
+  window.history.replaceState({}, "", "/collaborate");
+  render(<App />);
+  const choice = screen.getByLabelText("Preferred collaboration type");
+  fireEvent.change(choice, { target: { value: "Networking" } });
+  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+  for (const [key, value] of Object.entries({
+    "Full name": "Example",
+    "Email address": "test@example.org",
+    Subject: "Meet up",
+    Message: "Let's discuss Kotlin.",
+  })) {
+    fireEvent.input(screen.getByLabelText(key), { target: { value } });
+  }
+  fireEvent.click(screen.getByText("Prepare email"));
+  expect(screen.getByLabelText("Email draft").value).toContain("Networking");
+  fireEvent.change(choice, { target: { value: "Technical collaboration" } });
+  expect(screen.queryByLabelText("Email draft")).toBeNull();
+  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
+});
 test("draft validates fields, escapes email content and resets after edits", () => {
   window.history.replaceState({}, "", "/collaborate?topic=TafutaWorks");
   render(<App />);
