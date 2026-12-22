@@ -47,6 +47,11 @@
 .nav-link.active {
   color: #18bdf2;
 }
+.nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 2px;
+}
 
 .nav-cta {
   display: inline-flex;
@@ -85,6 +90,8 @@
 
   .mobile-menu-button {
     display: block;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .nav-links {
@@ -98,13 +105,22 @@
     padding: 24px;
     flex-direction: column;
     align-items: stretch;
-    gap: 22px;
+    gap: 4px;
     background: #10141d;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .nav-links.open {
     display: flex;
+    animation: rise 0.2s both;
+  }
+  .nav-link {
+    padding: 13px 14px;
+    border-radius: 8px;
+  }
+  .nav-link.active {
+    background: var(--accent-soft);
+    text-decoration: none;
   }
 
   .nav-cta {

@@ -2,7 +2,9 @@ import "./Skills.css";
 const skills = {
   Programming: "Python, Java, Kotlin, PHP, C#, C/C++, JavaScript, SQL",
   Frontend: "React, HTML, CSS, Tailwind CSS",
-  Backend: "Laravel, Livewire, Node.js, Ktor, REST APIs",
+  Backend: "ASP.NET Core, Laravel, Livewire, Node.js, Ktor, REST APIs",
+  Databases: "MySQL, PostgreSQL, MongoDB",
+  Mobile: "Android, Kotlin Multiplatform, Compose Multiplatform",
   "AI and data":
     "CatBoost, Pandas, NumPy, scikit-learn, Data preparation, Model evaluation",
   Tools: "Git, GitHub, Docker, Postman",

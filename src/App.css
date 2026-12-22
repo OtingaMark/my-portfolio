@@ -274,3 +274,43 @@ label:last-child {
 main:focus {
   outline: none;
 }
+.lead,
+.building p {
+  max-width: 64ch;
+  font-size: 1.1rem;
+}
+.lead {
+  margin-bottom: 34px;
+}
+.building {
+  margin-top: 24px;
+  background: linear-gradient(120deg, #101827, #103061);
+}
+.building .actions {
+  margin-bottom: 0;
+}
+.timeline {
+  display: grid;
+  gap: 18px;
+  border-left: 1px solid #276490;
+  padding-left: 24px;
+  margin: 40px 0 56px;
+}
+.timeline article {
+  position: relative;
+}
+.timeline article::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: -31px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 16px #18bdf275;
+}
+.timeline p {
+  max-width: 72ch;
+  margin-bottom: 0;
+}
