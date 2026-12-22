@@ -26,6 +26,10 @@ function Navbar() {
     <header className="site-header">
       <nav
         className="navbar"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setMenuOpen(false);
+        }}
         onClick={(e) => {
           if (e.target.closest("a")) setMenuOpen(false);
         }}
@@ -45,10 +49,14 @@ function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
+          aria-controls="navigation-links"
         >
           {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+        <div
+          id="navigation-links"
+          className={`nav-links ${menuOpen ? "open" : ""}`}
+        >
           {links.map((link) => (
             <NavLink
               key={link.path}

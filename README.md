@@ -12,7 +12,7 @@ Run npm ci then npm start. Open http://localhost:3000.
 
 ## Content
 
-src/App.js handles routing and titles. Shared styles live in src/App.css. Edit pages in src/components. Home uses src/assets/profile.jpg and the Cards export from Projects.js. Update project groups, categories and technologies in src/components/projectData.js. The first three completed projects appear on the homepage. Replace null entries in TafutaWorks.js with approved material. Experience.js distinguishes simulations from employment.
+src/App.js handles routing and titles. Shared styles live in src/App.css. Edit pages in src/components. Update project groups, categories and technologies in projectData.js. ProjectPreview.js maps featured repositories to local images for Home and Projects. The SkillX board comes from development2/images/image1.jpeg. HealthAware uses the saved feature importance output of CatBoost_Final.ipynb. The other captures show excerpts from PeerMatchingController.php and PocketManager.cs. Replace null entries in TafutaWorks.js with approved material. Experience.js distinguishes simulations from employment.
 
 ## Inquiries
 

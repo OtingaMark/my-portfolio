@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import profileImage from "../assets/profile.jpg";
 import { Cards } from "./Projects";
 import "./Home.css";
@@ -44,13 +44,16 @@ export default function Home() {
     <>
       <section className="hero">
         <div>
-          <small className="role">Software Developer</small>
+          <small className="role">
+            Software Developer | Informatics &amp; Computer Science Student
+          </small>
           <h1>
             Mark Otinga<span>.</span>
           </h1>
           <p>
-            I’m an Informatics and Computer Science student at{" "}
-            <strong>Strathmore University</strong>.
+            I study at <strong>Strathmore University</strong> in Nairobi. I
+            build web and mobile apps that help people learn together and manage
+            their money.
           </p>
           <div
             className="interests"
@@ -79,14 +82,16 @@ export default function Home() {
             <Link className="primary-button" to="/projects">
               View My Projects <ArrowRight size={18} />
             </Link>
-            <Link className="secondary" to="/collaborate">
-              Work With Me
-            </Link>
+            <a className="secondary" download href="/Mark-Otinga-CV.pdf">
+              Download CV <Download size={18} />
+            </a>
+            <Link to="/collaborate">Work With Me</Link>
           </div>
           <Socials />
         </div>
         <div className="portrait">
-          <img src={profileImage} alt="Mark Otinga" />
+          <img src={profileImage} fetchPriority="high" alt="Mark Otinga" />
+          <span aria-hidden="true" className="orbit" />
         </div>
       </section>
       <section>

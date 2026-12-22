@@ -4,6 +4,13 @@ test("homepage interests and project and collaboration actions", () => {
   window.history.replaceState({}, "", "/");
   render(<App />);
   expect(screen.getByText("Strathmore University")).toBeVisible();
+  const cv = screen.getByRole("link", { name: "Download CV" });
+  expect(cv).toHaveAttribute("download");
+  expect(cv).toHaveAttribute("href", "/Mark-Otinga-CV.pdf");
+  expect(screen.getAllByRole("button", { name: /^Enlarge / })).toHaveLength(4);
+  expect(screen.getByText("Kifuko").closest("article")).toHaveTextContent(
+    "In development",
+  );
   for (const [name, copy] of [
     ["AI & data", /CatBoost.*HealthAware/],
     ["Quality assurance", /reproduce bugs/],
@@ -88,6 +95,26 @@ test("catalogue uses current repositories, status labels and combined filters", 
   expect(screen.getByRole("status")).toHaveTextContent("No projects");
   fireEvent.click(screen.getByText("Clear filters"));
   expect(screen.getAllByRole("article")).toHaveLength(15);
+});
+test("networking inquiries omit project fields and clear old drafts when switching intent", () => {
+  window.history.replaceState({}, "", "/collaborate");
+  render(<App />);
+  const choice = screen.getByLabelText("Preferred collaboration type");
+  fireEvent.change(choice, { target: { value: "Networking" } });
+  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+  for (const [key, value] of Object.entries({
+    "Full name": "Example",
+    "Email address": "test@example.org",
+    Subject: "Meet up",
+    Message: "Let's discuss Kotlin.",
+  })) {
+    fireEvent.input(screen.getByLabelText(key), { target: { value } });
+  }
+  fireEvent.click(screen.getByText("Prepare email"));
+  expect(screen.getByLabelText("Email draft").value).toContain("Networking");
+  fireEvent.change(choice, { target: { value: "Technical collaboration" } });
+  expect(screen.queryByLabelText("Email draft")).toBeNull();
+  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
 });
 test("draft validates fields, escapes email content and resets after edits", () => {
   window.history.replaceState({}, "", "/collaborate?topic=TafutaWorks");

@@ -29,7 +29,7 @@ export default function Experience() {
     <section>
       <small>Simulations and learning</small>
       <h1>Experience</h1>
-      <div className="grid">
+      <div className="timeline">
         {entries.map(([date, name, title, text]) => (
           <article key={name}>
             <small>{date}</small>
@@ -38,6 +38,20 @@ export default function Experience() {
             <p>{text}</p>
           </article>
         ))}
+      </div>
+      <h2>Achievements</h2>
+      <div className="grid">
+        <article>
+          <small>Shipaton · September 2026</small>
+          <h3>SkillX</h3>
+          <p>
+            Developed a skill-sharing app and worked on separating shared Kotlin
+            code from the Ktor backend.
+          </p>
+          <a href="https://github.com/OtingaMark/skillx/tree/development2">
+            Explore the architecture ↗
+          </a>
+        </article>
       </div>
     </section>
   );

@@ -1,9 +1,20 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { groups } from "./projectData";
+import ProjectPreview, { isFeatured } from "./ProjectPreview";
 import "./Projects.css";
 
-const all = groups.flatMap((group) => group.projects);
+const all = groups.flatMap(({ label, projects }) =>
+  projects.map((project) => ({ ...project, status: label })),
+);
+const featured = all.filter(isFeatured);
+const catalogue = [
+  { label: "Featured projects", projects: featured },
+  ...groups.map(({ label }) => ({
+    label: label === "Completed" ? "Other completed projects" : label,
+    projects: all.filter((item) => item.status === label && !isFeatured(item)),
+  })),
+];
 const categories = ["All", ...new Set(all.map((item) => item.category))];
 const technologies = [...new Set(all.flatMap((item) => item.stack))].sort(
   (a, b) => a.localeCompare(b),
@@ -19,16 +30,15 @@ function Source({ repo, label = "GitHub", name }) {
     </a>
   );
 }
-export function Cards({
-  items = groups[0].projects.slice(0, 3),
-  status = "Completed",
-  heading: Heading = "h3",
-}) {
+export function Cards({ items = featured, heading: Heading = "h3" }) {
   return (
-    <div className="grid catalogue">
+    <div
+      className={"grid catalogue" + (isFeatured(items[0]) ? " featured" : "")}
+    >
       {items.map(
         ({
           name,
+          status,
           category,
           stack,
           summary,
@@ -39,6 +49,7 @@ export function Cards({
           branch,
         }) => (
           <article key={repo} data-status={status}>
+            <ProjectPreview repo={repo} name={name} />
             <div className="row">
               <Icon size={28} />
               <small>{category}</small>
@@ -83,7 +94,7 @@ export function Cards({
 export default function Projects() {
   const [category, setCategory] = useState("All");
   const [tech, setTech] = useState("");
-  const visible = groups
+  const visible = catalogue
     .map(({ label, projects }) => ({
       label,
       items: projects.filter(
@@ -138,7 +149,7 @@ export default function Projects() {
       {visible.map(({ label, items }) => (
         <div className="project-group" key={label}>
           <h2>{label}</h2>
-          <Cards status={label} items={items} />
+          <Cards items={items} />
         </div>
       ))}
     </section>

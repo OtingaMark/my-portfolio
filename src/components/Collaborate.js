@@ -1,6 +1,18 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { email } from "./Contact";
+const options = {
+  "Project proposal": "What would you like to build, and who would use it?",
+  "Technical collaboration":
+    "Which part of your system could we work on together?",
+  "Open-source contribution":
+    "Share the repository and the issue or feature you have in mind.",
+  Mentorship: "What are you learning, and what would you like to discuss?",
+  Networking: "Introduce yourself and tell me what connects our interests.",
+  Freelance: "Describe the deliverable and any constraints.",
+  "Study group": "Which topic or course would you like to explore together?",
+  Other: "How can we work together?",
+};
 const fields = [
   ["Full name", "name"],
   ["Email address", "email"],
@@ -21,10 +33,6 @@ const fields = [
   ["Expected timeline"],
   ["Technologies involved", null, true],
   ["Budget range", null, true],
-  [
-    "Preferred collaboration type",
-    ["Project partnership", "Open source", "Freelance", "Study group", "Other"],
-  ],
   ["Project description"],
 ];
 export function prepareDraft(data) {
@@ -38,7 +46,7 @@ export function prepareDraft(data) {
       "mailto:" +
       email +
       "?subject=" +
-      encodeURIComponent(data["Project title"].trim()) +
+      encodeURIComponent((data["Project title"] || data.Subject).trim()) +
       "&body=" +
       encodeURIComponent(body),
   };
@@ -47,6 +55,20 @@ export default function Collaborate() {
   const [params] = useSearchParams();
   const [draft, setDraft] = useState(null);
   const [status, setStatus] = useState("");
+  const [kind, setKind] = useState("Project proposal");
+  const personal = ["Mentorship", "Networking", "Study group"].includes(kind);
+  const version = useRef(0);
+  const activeFields = personal
+    ? fields.filter(
+        ([key]) =>
+          ![
+            "Project category",
+            "Expected timeline",
+            "Technologies involved",
+            "Budget range",
+          ].includes(key),
+      )
+    : fields;
   function submit(event) {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
@@ -59,11 +81,14 @@ export default function Collaborate() {
     setStatus("Draft ready. Review and send it in your email app.");
   }
   async function copy() {
+    const current = version.current;
     setStatus("Copying…");
     try {
       await navigator.clipboard.writeText(draft.body);
+      if (version.current !== current) return;
       setStatus("Copied. Paste into an email to " + email);
     } catch {
+      if (version.current !== current) return;
       setStatus("Select and copy the draft below manually.");
     }
   }
@@ -71,6 +96,10 @@ export default function Collaborate() {
     <section>
       <small>Collaborate</small>
       <h1>Work with me.</h1>
+      <p className="lead">
+        Bring a project idea, a technical question or an open-source issue. I’m
+        also interested in mentorship and meeting other developers.
+      </p>
       <p>
         This form prepares an email to {email}. Nothing is sent or stored by
         this site. All fields are required unless marked optional.
@@ -78,15 +107,37 @@ export default function Collaborate() {
       <form
         onSubmit={submit}
         onChange={() => {
+          version.current++;
           setDraft(null);
           setStatus("");
         }}
       >
         <input hidden name="website" autoComplete="off" tabIndex={-1} />
+        <div className="inquiry-kind">
+          <label>
+            Preferred collaboration type
+            <select
+              name="Preferred collaboration type"
+              value={kind}
+              onChange={(e) => setKind(e.target.value)}
+            >
+              {Object.keys(options).map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </label>
+          <p aria-live="polite">{options[kind]}</p>
+        </div>
         <div className="grid">
-          {fields.map(([name, type, optional]) => {
+          {activeFields.map(([name, type, optional]) => {
+            const label =
+              personal && name === "Project title"
+                ? "Subject"
+                : personal && name === "Project description"
+                  ? "Message"
+                  : name;
             const props = {
-              name,
+              name: label,
               required: !optional,
               onInput: (e) => {
                 const el = e.currentTarget;
@@ -99,7 +150,7 @@ export default function Collaborate() {
             };
             return (
               <label key={name}>
-                {name}
+                {label}
                 {optional ? " (optional)" : ""}
                 {Array.isArray(type) ? (
                   <select {...props}>
@@ -140,7 +191,11 @@ export default function Collaborate() {
                   Long draft. Copy it into your email app to avoid truncation.
                 </p>
               )}
-              <button type="button" onClick={copy}>
+              <button
+                type="button"
+                disabled={status === "Copying…"}
+                onClick={copy}
+              >
                 Copy draft
               </button>
             </div>
