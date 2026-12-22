@@ -39,15 +39,8 @@ export default function Experience() {
           </article>
         ))}
       </div>
-      <h2>Certifications and achievements</h2>
+      <h2>Achievements</h2>
       <div className="grid">
-        <article>
-          <small>Certification</small>
-          <h3>ICDL certified</h3>
-          <a href="/Mark-Otinga-CV.pdf" download>
-            Download CV ↓
-          </a>
-        </article>
         <article>
           <small>Shipaton · September 2026</small>
           <h3>SkillX</h3>
