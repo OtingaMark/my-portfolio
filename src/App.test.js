@@ -7,6 +7,10 @@ test("homepage interests and project and collaboration actions", () => {
   const cv = screen.getByRole("link", { name: "Download CV" });
   expect(cv).toHaveAttribute("download");
   expect(cv).toHaveAttribute("href", "/Mark-Otinga-CV.pdf");
+  expect(screen.getAllByRole("button", { name: /^Enlarge / })).toHaveLength(4);
+  expect(screen.getByText("Kifuko").closest("article")).toHaveTextContent(
+    "In development",
+  );
   for (const [name, copy] of [
     ["AI & data", /CatBoost.*HealthAware/],
     ["Quality assurance", /reproduce bugs/],

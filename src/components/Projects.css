@@ -91,3 +91,65 @@
     transform 0.2s,
     border-color 0.2s;
 }
+.catalogue.featured {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 28px;
+}
+.featured h3 {
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+}
+.preview {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid #394762;
+  border-radius: 12px;
+  background: radial-gradient(at top right, #204374, #0d1628);
+  cursor: zoom-in;
+}
+.preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/1;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+.preview:hover img,
+.preview:focus-visible img {
+  transform: scale(1.04);
+}
+.preview span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 10px 16px;
+  color: #dbebff;
+  background: #0b1422;
+}
+.catalogue dialog {
+  width: min(1100px, 96vw);
+  padding: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid #405576;
+  color: white;
+  border-radius: 16px;
+}
+.catalogue dialog::backdrop {
+  background: #020610dd;
+}
+.catalogue dialog img {
+  display: block;
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  margin: 16px 0;
+}
+.catalogue dialog button {
+  display: flex;
+  padding: 10px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
