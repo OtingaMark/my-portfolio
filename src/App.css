@@ -378,3 +378,16 @@ main:focus {
 .coverage h2 {
   font-size: 1.5rem;
 }
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-150%);
+  z-index: 1100;
+  background: #081423;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+.skip:focus {
+  transform: none;
+}

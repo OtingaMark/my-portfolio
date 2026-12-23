@@ -67,7 +67,7 @@ export default function ProjectPreview({ repo, name }) {
         </div>
         <img src={src} loading="lazy" alt={alt} />
         <a href={src} target="_blank" rel="noreferrer">
-          Open original image ↗
+          Open {name} image in a new tab ↗
         </a>
       </dialog>
     </>

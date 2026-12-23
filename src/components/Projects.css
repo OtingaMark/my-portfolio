@@ -10,6 +10,8 @@
   flex: 1 1 650px;
 }
 .project-filters button {
+  max-width: 100%;
+  min-height: 44px;
   padding: 10px 14px;
 }
 .project-filters label {
@@ -31,6 +33,16 @@
 }
 .catalogue .row {
   width: 100%;
+}
+.catalogue .row small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.catalogue summary,
+.case-link,
+.sources a {
+  min-height: 36px;
+  line-height: 1.6;
 }
 .catalogue h3 {
   font-size: 1.55rem;

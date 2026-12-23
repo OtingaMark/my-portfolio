@@ -1,5 +1,23 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
+test("navigation updates the document and exposes a skip target", () => {
+  const meta = document.createElement("meta");
+  meta.name = "description";
+  document.head.appendChild(meta);
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  expect(screen.getByText("Skip to content")).toHaveAttribute(
+    "href",
+    "#content",
+  );
+  expect(screen.getByRole("main")).toHaveAttribute("id", "content");
+  fireEvent.click(
+    screen.getByRole("link", { name: "Project details for CommentIQ" }),
+  );
+  expect(document.title).toMatch(/^CommentIQ/);
+  expect(meta.content).toContain("in-development");
+  meta.remove();
+});
 test("hackathons ask for dates and startup discussions accept an idea without a budget", () => {
   window.history.replaceState({}, "", "/collaborate");
   render(<App />);
