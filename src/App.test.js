@@ -106,13 +106,14 @@ test("menu, page navigation and project filters", () => {
     "TafutaWorks",
     "Contact",
     "Home",
-    "Projects",
+    "Work",
   ]) {
     click(name);
     expect(window.location.pathname).toBe(
       {
         Home: "/",
         Credentials: "/experience",
+        Work: "/projects",
         "Currently Building": "/building",
       }[name] || "/" + name.toLowerCase(),
     );

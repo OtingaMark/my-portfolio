@@ -6,10 +6,10 @@ import "./Navbar.css";
 const links = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
-  { name: "Projects", path: "/projects" },
+  { name: "Work", path: "/projects" },
   { name: "Currently Building", path: "/building" },
   { name: "TafutaWorks", path: "/tafutaworks" },
-  { name: "Credentials", path: "/experience" },
+  { name: "Contact", path: "/contact" },
 ];
 
 function Navbar() {

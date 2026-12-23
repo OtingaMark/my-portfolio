@@ -19,12 +19,12 @@
   color: white;
 }
 .hero .actions:last-child a {
-  color: #bdcad5;
+  color: #c7cabb;
   font-size: 0.94rem;
 }
 .currently,
 .work-list small {
-  color: #72e3b6;
+  color: var(--accent);
 }
 .currently {
   font-size: 0.94rem;
@@ -41,15 +41,15 @@
   object-fit: cover;
   object-position: center 30%;
   border-radius: 2px;
-  box-shadow: 14px 14px 0 #17302e;
+  box-shadow: 14px 14px 0 #333e29;
 }
 .portrait-label {
   display: block;
   position: absolute;
   bottom: 0;
-  background: #080b10;
+  background: #151713;
   padding: 12px 18px 8px 0;
-  color: #c4d3db;
+  color: #c7cabb;
   font: 13px monospace;
 }
 .work-list > div,
@@ -78,7 +78,7 @@
   display: block;
   font-size: 0.85rem;
   margin-top: 8px;
-  color: #c3d2df;
+  color: #b4b9ac;
 }
 .interests {
   display: flex;

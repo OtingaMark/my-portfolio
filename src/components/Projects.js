@@ -130,7 +130,13 @@ export default function Projects() {
   return (
     <section>
       <small>Portfolio</small>
-      <h1>Projects</h1>
+      <h1>
+        Work<span>.</span>
+      </h1>
+      <p className="lead">
+        Explore the source, decisions and limits behind each project. Start with
+        featured work or filter the archive by discipline and technology.
+      </p>
       <div className="project-filters">
         <div className="actions" role="group" aria-label="Project category">
           {categories.map((type) => (

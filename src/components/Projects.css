@@ -123,7 +123,7 @@
   padding: 5px 9px;
   border-radius: 6px;
   background: #ffffff0b;
-  color: #cad6e5;
+  color: #cdd1c3;
 }
 .catalogue details {
   overflow-wrap: anywhere;
@@ -175,9 +175,9 @@
   padding: 0;
   overflow: hidden;
   margin-bottom: 24px;
-  border: 1px solid #394762;
-  border-radius: 12px;
-  background: radial-gradient(at top right, #204374, #0d1628);
+  border: 1px solid #41493b;
+  border-radius: 3px;
+  background: #252b21;
   cursor: zoom-in;
 }
 .preview img {
@@ -197,8 +197,8 @@
   align-items: center;
   position: relative;
   padding: 10px 16px;
-  color: #dbebff;
-  background: #0b1422;
+  color: #f2f0e8;
+  background: #20241d;
 }
 dialog {
   width: min(1100px, 96vw);
@@ -206,7 +206,7 @@ dialog {
   background: var(--bg-secondary);
   border: 1px solid #405576;
   color: white;
-  border-radius: 16px;
+  border-radius: 3px;
 }
 dialog::backdrop {
   background: #020610dd;

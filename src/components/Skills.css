@@ -3,7 +3,6 @@
 .skills-list {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
 }
@@ -12,7 +11,7 @@
   background-color: #1c1c1c;
   padding: 10px 15px;
   border-radius: 5px;
-  color: #00bfff;
+  color: var(--accent);
   font-weight: bold;
   border: 1px solid #333;
 }

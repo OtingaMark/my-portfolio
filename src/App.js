@@ -110,7 +110,7 @@ export default function App() {
       <footer className="row">
         <span>Mark Otinga / Nairobi</span>
         <Link to="/skills">Skills</Link>
-        <Link to="/contact">Contact</Link>
+        <Link to="/experience">Credentials</Link>
       </footer>
     </BrowserRouter>
   );
