@@ -78,6 +78,20 @@ export default function CommentIQ() {
           </p>
         </div>
       </div>
+      <h2>Keeping a finding tied to its source</h2>
+      <p>
+        I use stable comment IDs to reconcile Gemini results with the submitted
+        batch. If an ID is missing or unexpected, the service can flag
+        unresolved items and withhold unreliable insights. Creators can use
+        synthetic comments and local rules for a controlled walkthrough without
+        sending anything to Gemini.
+      </p>
+      <p>
+        The Audience Promise Ledger is a session-based prototype. It records a
+        creator’s follow-up decision and what they did. Marking a finding
+        addressed says nothing about whether the audience’s problem was
+        resolved.
+      </p>
       <h2>Planned work</h2>
       <p className="lead">
         I’m exploring finer emotion labels, ways to track recurring complaints

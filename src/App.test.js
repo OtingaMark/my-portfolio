@@ -114,14 +114,12 @@ test("menu, page navigation and project filters", () => {
     expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
   }
   for (const [name, count] of [
-    ["Web", 4],
-    ["Mobile", 4],
-    ["Backend", 1],
-    ["AI & data", 2],
-    ["Algorithms", 2],
-    ["Desktop", 1],
-    ["Systems", 1],
-    ["Artificial Intelligence / NLP", 1],
+    ["Featured", 5],
+    ["Web Applications", 5],
+    ["Mobile Development", 4],
+    ["Backend Engineering", 5],
+    ["AI & Machine Learning", 3],
+    ["Experiments & Learning", 10],
     ["All", 16],
   ]) {
     fireEvent.click(screen.getByRole("button", { name }));
@@ -154,7 +152,9 @@ test("catalogue uses current repositories, status labels and combined filters", 
     target: { value: "Firebase" },
   });
   expect(screen.getAllByRole("article")).toHaveLength(2);
-  fireEvent.click(screen.getByRole("button", { name: "Backend" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "AI & Machine Learning" }),
+  );
   expect(screen.getByRole("status")).toHaveTextContent("No projects");
   fireEvent.click(screen.getByText("Clear filters"));
   expect(screen.getAllByRole("article")).toHaveLength(16);

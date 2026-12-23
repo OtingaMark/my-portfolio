@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { groups } from "./projectData";
+import { groups, projects as all } from "./projectData";
 import ProjectPreview, { isFeatured } from "./ProjectPreview";
 import "./Projects.css";
 
-const all = groups.flatMap(({ label, projects }) =>
-  projects.map((project) => ({ ...project, status: label })),
-);
 const featured = all.filter(isFeatured);
 const catalogue = [
   { label: "Featured projects", projects: featured },
@@ -16,7 +13,21 @@ const catalogue = [
     projects: all.filter((item) => item.status === label && !isFeatured(item)),
   })),
 ];
-const categories = ["All", ...new Set(all.map((item) => item.category))];
+const filters = {
+  All: () => true,
+  Featured: isFeatured,
+  "AI & Machine Learning": (p) =>
+    p.category.startsWith("AI") || p.repo === "CommentIQ",
+  "Backend Engineering": (p) =>
+    ["Kifuko", "CommentIQ", "CommBank-Web", "ConnectU-Full", "skillx"].includes(
+      p.repo,
+    ),
+  "Web Applications": (p) => p.category === "Web" || p.repo === "CommentIQ",
+  "Mobile Development": (p) => p.category === "Mobile",
+  "Experiments & Learning": (p) =>
+    !["Completed", "In development"].includes(p.status),
+};
+const categories = Object.keys(filters);
 const technologies = [...new Set(all.flatMap((item) => item.stack))].sort(
   (a, b) => a.localeCompare(b),
 );
@@ -43,7 +54,6 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
           category,
           stack,
           summary,
-          detail,
           path,
           repo,
           icon: Icon,
@@ -57,8 +67,14 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
               <small>{category}</small>
             </div>
             <Heading>{name}</Heading>
-            {["Completed", "In development"].includes(status) && (
+            {["Completed", "In development"].includes(status) ? (
               <strong className="project-status">{status}</strong>
+            ) : (
+              <small>
+                {status.startsWith("Coursework")
+                  ? "Learning project"
+                  : "Experiment"}
+              </small>
             )}
             <p>{summary}</p>
             <ul>
@@ -66,20 +82,15 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
                 <li key={tag}>{tag}</li>
               ))}
             </ul>
-            {path ? (
-              <Link
-                className="case-link"
-                to={path}
-                aria-label={"Project details for " + name}
-              >
-                Project details →
-              </Link>
-            ) : (
-              <details>
-                <summary>Project details</summary>
-                <p>{detail}</p>
-              </details>
-            )}
+
+            <Link
+              className="case-link"
+              to={path}
+              aria-label={"Project details for " + name}
+            >
+              Project details →
+            </Link>
+
             <div className="sources">
               <Source
                 name={name}
@@ -111,8 +122,7 @@ export default function Projects() {
       label,
       items: projects.filter(
         (item) =>
-          (category === "All" || item.category === category) &&
-          (!tech || item.stack.includes(tech)),
+          filters[category](item) && (!tech || item.stack.includes(tech)),
       ),
     }))
     .filter((group) => group.items.length);

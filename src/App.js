@@ -10,6 +10,8 @@ import {
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import About from "./components/About";
+import CaseStudy from "./components/CaseStudy";
+import { projects } from "./components/projectData";
 import Projects from "./components/Projects";
 import CommentIQ from "./components/CommentIQ";
 import Skills from "./components/Skills";
@@ -18,6 +20,12 @@ import TafutaWorks from "./components/TafutaWorks";
 import Contact from "./components/Contact";
 import "./App.css";
 const pages = {
+  ...Object.fromEntries(
+    projects.map((project) => [
+      project.path,
+      () => <CaseStudy project={project} />,
+    ]),
+  ),
   "/": Home,
   "/about": About,
   "/projects": Projects,
@@ -29,6 +37,7 @@ const pages = {
   "/collaborate": Collaborate,
 };
 const descriptions = {
+  ...Object.fromEntries(projects.map((p) => [p.path, p.summary])),
   "/": "Mark Otinga, software developer and Informatics and Computer Science student at Strathmore University. Explore software, AI and quality assurance projects.",
   "/about":
     "Learn about Mark Otinga’s education, interests and current work on CommentIQ and Kifuko.",

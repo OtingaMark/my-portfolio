@@ -225,3 +225,12 @@ export const groups = [
     ],
   },
 ];
+export const projects = groups.flatMap(({ label, projects }) =>
+  projects.map((project) => ({
+    ...project,
+    status: label,
+    path:
+      project.path ||
+      "/projects/" + project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+  })),
+);
