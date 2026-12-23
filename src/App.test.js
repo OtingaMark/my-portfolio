@@ -32,13 +32,13 @@ test("hackathons ask for dates and startup discussions accept an idea without a 
   render(<App />);
   const select = screen.getByLabelText("Preferred collaboration type");
   fireEvent.change(select, { target: { value: "Hackathon participation" } });
-  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
+  expect(screen.getByLabelText(/Expected timeline/)).not.toBeRequired();
   expect(screen.queryByLabelText(/Budget range/)).toBeNull();
   fireEvent.change(select, {
     target: { value: "Startup and innovation discussion" },
   });
   expect(screen.getByLabelText("Subject")).toBeRequired();
-  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+  expect(screen.queryByLabelText(/Expected timeline/)).toBeNull();
 });
 test("TafutaWorks supports submissions and partnership enquiries", () => {
   window.history.replaceState({}, "", "/tafutaworks");
@@ -189,7 +189,7 @@ test("networking inquiries omit project fields and clear old drafts when switchi
   render(<App />);
   const choice = screen.getByLabelText("Preferred collaboration type");
   fireEvent.change(choice, { target: { value: "Networking" } });
-  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+  expect(screen.queryByLabelText(/Expected timeline/)).toBeNull();
   for (const [key, value] of Object.entries({
     "Full name": "Example",
     "Email address": "test@example.org",
@@ -202,7 +202,7 @@ test("networking inquiries omit project fields and clear old drafts when switchi
   expect(screen.getByLabelText("Email draft").value).toContain("Networking");
   fireEvent.change(choice, { target: { value: "Technical collaboration" } });
   expect(screen.queryByLabelText("Email draft")).toBeNull();
-  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
+  expect(screen.getByLabelText(/Expected timeline/)).not.toBeRequired();
 });
 test("draft validates fields, escapes email content and resets after edits", () => {
   window.history.replaceState({}, "", "/collaborate?topic=TafutaWorks");
@@ -223,6 +223,11 @@ test("draft validates fields, escapes email content and resets after edits", () 
       },
     });
   }
+  const url = screen.getByLabelText(/Repository or reference/);
+  fireEvent.input(url, { target: { value: "ftp://example.org" } });
+  expect(url.checkValidity()).toBe(false);
+  fireEvent.input(url, { target: { value: "https://example.org/issues/1" } });
+  expect(url.checkValidity()).toBe(true);
   const email = screen.getByLabelText("Email address");
   expect(email.validity.valid).toBe(false);
   fireEvent.input(email, { target: { value: "test@example.com" } });

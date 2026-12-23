@@ -15,6 +15,10 @@ export default function Contact() {
         {email}
       </a>
       <Socials />
+      <p>
+        For a project enquiry, include a link to your work and tell me where you
+        could use help. The form will prepare a draft for your email app.
+      </p>
       <Link className="primary-button" to="/collaborate">
         Start a project inquiry →
       </Link>
