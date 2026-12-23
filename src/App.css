@@ -169,7 +169,7 @@ summary:hover {
 }
 article,
 form {
-  background: linear-gradient(135deg, #171e2b, #101620);
+  background: #10161e;
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: clamp(20px, 3vw, 32px);
@@ -305,7 +305,7 @@ main:focus {
 }
 .building {
   margin-top: 24px;
-  background: linear-gradient(120deg, #101827, #103061);
+  background: #101c1e;
 }
 .building .actions {
   margin-bottom: 0;
@@ -377,6 +377,16 @@ main:focus {
 }
 .coverage h2 {
   font-size: 1.5rem;
+}
+footer.row {
+  max-width: 1200px;
+  margin: auto;
+  padding: 28px;
+  gap: 24px;
+  color: #b6c4d1;
+}
+footer span {
+  margin-right: auto;
 }
 .skip {
   position: fixed;

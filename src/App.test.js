@@ -101,7 +101,8 @@ test("menu, page navigation and project filters", () => {
   for (const name of [
     "About",
     "Skills",
-    "Experience",
+    "Credentials",
+    "Currently Building",
     "TafutaWorks",
     "Contact",
     "Home",
@@ -109,7 +110,11 @@ test("menu, page navigation and project filters", () => {
   ]) {
     click(name);
     expect(window.location.pathname).toBe(
-      name === "Home" ? "/" : "/" + name.toLowerCase(),
+      {
+        Home: "/",
+        Credentials: "/experience",
+        "Currently Building": "/building",
+      }[name] || "/" + name.toLowerCase(),
     );
     expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
   }

@@ -31,7 +31,7 @@ export default function CommentIQ() {
           height="450"
           style={{ width: "100%", height: "auto", alignSelf: "center" }}
           src={diagram}
-          alt="Concept preview. CommentIQ groups questions, requests and criticism for evidence review and follow-up."
+          alt="Workflow diagram. CommentIQ groups questions, requests and criticism for evidence review and follow-up."
         />
       </div>
       <h2>What works in the current build</h2>

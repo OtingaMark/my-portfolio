@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450">
-<title>CommentIQ concept dashboard showing how questions and requests lead to an evidence review</title>
+<title>CommentIQ workflow diagram showing how questions and requests lead to an evidence review</title>
 <defs>
 <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#24507a"/></pattern>
 <linearGradient id="flow"><stop stop-color="#29dcfc"/><stop offset="1" stop-color="#446cff"/></linearGradient>
@@ -7,7 +7,7 @@
 <path fill="#081627" d="M0 0h900v450H0z"/><path fill="url(#dots)" d="M0 0h900v450H0z"/>
 <g font-family="Segoe UI, sans-serif" fill="#edfaff">
 <text x="46" y="65" font-size="34" font-weight="700">Comment<tspan fill="#4edfff">IQ</tspan></text>
-<text x="850" y="60" text-anchor="end" fill="#70deff" font-size="20" letter-spacing="3">CONCEPT PREVIEW</text>
+<text x="850" y="60" text-anchor="end" fill="#70deff" font-size="20" letter-spacing="3">BRIEFING WORKFLOW</text>
 <g stroke="url(#flow)" stroke-width="4" fill="none"><path d="M300 155C430 155 356 250 472 250S560 250 610 250M300 348C430 348 356 250 472 250M300 250H610"/></g>
 <g fill="#102844" stroke="#295475"><rect x="45" y="118" width="265" height="72" rx="14"/><rect x="45" y="215" width="265" height="72" rx="14"/><rect x="45" y="312" width="265" height="72" rx="14"/><rect x="590" y="118" width="260" height="266" rx="18"/></g>
 <g font-size="25"><text x="72" y="163">Questions</text><text x="72" y="260">Content requests</text><text x="72" y="357">Criticism</text></g>

@@ -1,3 +1,4 @@
+import Building from "./components/Building";
 import Collaborate from "./components/Collaborate";
 import { useEffect, useRef } from "react";
 import {
@@ -28,6 +29,7 @@ const pages = {
   ),
   "/": Home,
   "/about": About,
+  "/building": Building,
   "/projects": Projects,
   "/projects/commentiq": CommentIQ,
   "/skills": Skills,
@@ -37,6 +39,8 @@ const pages = {
   "/collaborate": Collaborate,
 };
 const descriptions = {
+  "/building":
+    "Work in progress on CommentIQ, Kifuko and TafutaWorks, with recent public GitHub activity.",
   ...Object.fromEntries(projects.map((p) => [p.path, p.summary])),
   "/": "Mark Otinga, software developer and Informatics and Computer Science student at Strathmore University. Explore software, AI and quality assurance projects.",
   "/about":
@@ -103,6 +107,11 @@ export default function App() {
       </a>
       <Navbar />
       <Content />
+      <footer className="row">
+        <span>Mark Otinga / Nairobi</span>
+        <Link to="/skills">Skills</Link>
+        <Link to="/contact">Contact</Link>
+      </footer>
     </BrowserRouter>
   );
 }

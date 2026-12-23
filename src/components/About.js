@@ -36,6 +36,18 @@ export default function About() {
           <Link to="/experience">Explore my training →</Link>
         </article>
       </div>
+      <h2>What I’m learning now</h2>
+      <p className="lead">
+        I’m learning how to trace AI summaries back to their sources and how to
+        handle failed transfers in financial software. I also use small
+        developer tools and tests to reproduce bugs before I try to fix them.
+      </p>
+      <p>
+        I work across Python, C# and .NET, PHP and Laravel, React, JavaScript,
+        TypeScript, Kotlin and SQL. Mobile development and fintech keep giving
+        me new reasons to explore those tools.
+      </p>
+      <Link to="/skills">See my technical skills →</Link>
       <h2>Currently building</h2>
       <div className="grid">
         <article className="building">

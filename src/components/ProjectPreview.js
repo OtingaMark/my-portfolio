@@ -9,8 +9,8 @@ import iq from "../assets/commentiq.svg";
 const previews = {
   CommentIQ: [
     iq,
-    "Briefing concept",
-    "Concept diagram grouping audience questions, requests and criticism into a creator briefing.",
+    "Briefing workflow",
+    "Workflow diagram grouping audience questions, requests and criticism into a creator briefing.",
   ],
   "ConnectU-Full": [
     connect,
