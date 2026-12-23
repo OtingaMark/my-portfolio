@@ -1,6 +1,38 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { storyTime } from "./components/Cinematic";
 import App from "./App";
+test("activity fails gracefully and caches verified pushes after retry", async () => {
+  const original = global.fetch;
+  global.fetch = jest
+    .fn()
+    .mockResolvedValueOnce({ ok: false })
+    .mockResolvedValueOnce({
+      ok: true,
+      json: async () => [
+        {
+          type: "PushEvent",
+          repo: { name: "OtingaMark/Kifuko" },
+          payload: { head: "a".repeat(40) },
+          created_at: "2026-12-22T00:00:00Z",
+          id: "example",
+        },
+      ],
+    });
+  try {
+    window.history.replaceState({}, "", "/building");
+    render(<App />);
+    fireEvent.click(screen.getByText("Load recent pushes"));
+    fireEvent.click(await screen.findByText("Retry"));
+    expect(await screen.findByText(/aaaaaaa/)).toBeVisible();
+    fireEvent.click(screen.getByRole("link", { name: "About" }));
+    fireEvent.click(screen.getByRole("link", { name: "Currently Building" }));
+    fireEvent.click(screen.getByText("Load recent pushes"));
+    expect(await screen.findByText(/aaaaaaa/)).toBeVisible();
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  } finally {
+    global.fetch = original;
+  }
+});
 test("both public downloads contain PDF data", () => {
   const fs = require("fs");
   const path = require("path");

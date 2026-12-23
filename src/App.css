@@ -418,3 +418,19 @@ footer span {
 .skip:focus {
   transform: none;
 }
+.activity {
+  padding-block: 24px;
+  border-top: 1px solid var(--border);
+}
+.activity .push {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.push time {
+  font: 14px monospace;
+  color: var(--text-secondary);
+}
