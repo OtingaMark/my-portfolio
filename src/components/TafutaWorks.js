@@ -4,18 +4,20 @@ const profile = {
   "Mission and vision":
     "We want students anywhere to see how new technology works and find a way to start building. That means looking at emerging research, explaining the ideas behind it and asking what someone could try next.",
   "Projects and products":
-    "We cover hackathons, early-stage startups, AI tools and emerging technologies. For each product, we look at the problem it tackles, who might use it and what other builders can learn from it.",
-  Capabilities:
+    "We look for hackathons worth entering, projects being built by participants, early-stage startups, AI tools and emerging technologies. For each product, we look at the problem it tackles, who might use it and what other builders can learn from it.",
+  "Capabilities and initiatives":
     "Our focus includes hackathon discovery, technology commentary, startup coverage and finding verified jobs and internships. Community submissions help shape the projects and questions we explore.",
 };
 export default function TafutaWorks() {
   return (
     <section className="tafuta">
-      <small>Initiative / TW</small>
-      <h1>
-        Tafuta<span>Works</span>
-      </h1>
-      <strong className="tagline">Discover. Explore. Build.</strong>
+      <small>Independent media / TW</small>
+      <header className="tw-mast">
+        <h1>
+          Tafuta<span>Works</span>
+        </h1>
+        <strong className="tagline">Discover. Explore. Build.</strong>
+      </header>
       <p className="lead">
         TafutaWorks is an independent media initiative helping students and
         technology enthusiasts around the world discover new technology,
@@ -25,18 +27,21 @@ export default function TafutaWorks() {
         Watch TafutaWorks on YouTube ↗
       </a>
       <div className="coverage">
-        {Object.entries(profile).map(([name, text]) => (
+        {Object.entries(profile).map(([name, text], index) => (
           <div key={name}>
-            <h2>{name}</h2>
+            <h2>
+              <small aria-hidden="true">0{index + 1} / </small>
+              {name}
+            </h2>
             <p>{text}</p>
           </div>
         ))}
       </div>
       <h2>Interested in taking part?</h2>
       <p>
-        Send a startup, project, technology or opportunity you think deserves
-        attention. Include a source link, who it could help and any application
-        deadline.
+        Have an interesting startup, project, technology or opportunity worth
+        discovering? Get in touch and become part of the TafutaWorks journey.
+        Include a source link, who it could help and any deadline.
       </p>
       <div className="actions">
         <a

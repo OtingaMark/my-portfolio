@@ -346,10 +346,22 @@ main:focus {
   --accent: #66e3bd;
 }
 .tafuta h1 {
-  font-size: clamp(2rem, 10vw, 5rem);
+  font-size: clamp(2rem, 11vw, 7rem);
   margin-bottom: 8px;
 }
+.tw-mast {
+  border-block: 1px solid #406453;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 42px;
+  align-items: baseline;
+  margin: 20px 0 36px;
+  padding-bottom: 22px;
+}
 .tafuta .tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
   color: var(--accent);
   font-size: clamp(1.15rem, 3vw, 1.75rem);
 }
