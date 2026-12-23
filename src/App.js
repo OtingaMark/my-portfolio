@@ -11,6 +11,7 @@ import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import About from "./components/About";
 import Projects from "./components/Projects";
+import CommentIQ from "./components/CommentIQ";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import TafutaWorks from "./components/TafutaWorks";
@@ -20,6 +21,7 @@ const pages = {
   "/": Home,
   "/about": About,
   "/projects": Projects,
+  "/projects/commentiq": CommentIQ,
   "/skills": Skills,
   "/experience": Experience,
   "/tafutaworks": TafutaWorks,

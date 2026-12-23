@@ -7,7 +7,7 @@ test("homepage interests and project and collaboration actions", () => {
   const cv = screen.getByRole("link", { name: "Download CV" });
   expect(cv).toHaveAttribute("download");
   expect(cv).toHaveAttribute("href", "/Mark-Otinga-CV.pdf");
-  expect(screen.getAllByRole("button", { name: /^Enlarge / })).toHaveLength(4);
+  expect(screen.getAllByRole("button", { name: /^Enlarge / })).toHaveLength(5);
   expect(screen.getByText("Kifuko").closest("article")).toHaveTextContent(
     "In development",
   );
@@ -59,7 +59,8 @@ test("menu, page navigation and project filters", () => {
     ["Algorithms", 2],
     ["Desktop", 1],
     ["Systems", 1],
-    ["All", 15],
+    ["Artificial Intelligence / NLP", 1],
+    ["All", 16],
   ]) {
     fireEvent.click(screen.getByRole("button", { name }));
     expect(screen.getAllByRole("article")).toHaveLength(count);
@@ -94,7 +95,23 @@ test("catalogue uses current repositories, status labels and combined filters", 
   fireEvent.click(screen.getByRole("button", { name: "Backend" }));
   expect(screen.getByRole("status")).toHaveTextContent("No projects");
   fireEvent.click(screen.getByText("Clear filters"));
-  expect(screen.getAllByRole("article")).toHaveLength(15);
+  expect(screen.getAllByRole("article")).toHaveLength(16);
+});
+test("CommentIQ links to an in-development case study from the catalogue and About", () => {
+  window.history.replaceState({}, "", "/projects");
+  render(<App />);
+  fireEvent.change(screen.getByLabelText("Technology"), {
+    target: { value: "Gemini AI" },
+  });
+  expect(screen.getByRole("article")).toHaveTextContent("In development");
+  fireEvent.click(
+    screen.getByRole("link", { name: "Project details for CommentIQ" }),
+  );
+  expect(screen.getByText(/96 passing backend/)).toBeVisible();
+  expect(screen.getByText("Planned work")).toBeVisible();
+  fireEvent.click(screen.getByText("About"));
+  fireEvent.click(screen.getByText(/Project details/));
+  expect(window.location.pathname).toBe("/projects/commentiq");
 });
 test("networking inquiries omit project fields and clear old drafts when switching intent", () => {
   window.history.replaceState({}, "", "/collaborate");

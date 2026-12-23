@@ -15,6 +15,24 @@ import {
   Map,
 } from "lucide-react";
 
+export const commentIQ = {
+  name: "CommentIQ",
+  repo: "CommentIQ",
+  icon: MessageCircle,
+  category: "Artificial Intelligence / NLP",
+  stack: [
+    "React",
+    "Vite",
+    "FastAPI",
+    "Python",
+    "Pydantic",
+    "Gemini AI",
+    "YouTube Data API v3",
+  ],
+  summary:
+    "An AI-assisted tool for creators that turns YouTube or pasted comments into a briefing on audience sentiment, repeated questions and ideas for future content.",
+  path: "/projects/commentiq",
+};
 export const groups = [
   {
     label: "Completed",
@@ -75,6 +93,7 @@ export const groups = [
   {
     label: "In development",
     projects: [
+      commentIQ,
       {
         name: "Kifuko",
         category: "Backend",

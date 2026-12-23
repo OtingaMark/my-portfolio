@@ -4,8 +4,14 @@ import connect from "../assets/connectu.png";
 import skill from "../assets/skillx.jpg";
 import health from "../assets/healthaware.png";
 import savings from "../assets/kifuko.png";
+import iq from "../assets/commentiq.svg";
 
 const previews = {
+  CommentIQ: [
+    iq,
+    "Briefing concept",
+    "Concept diagram grouping audience questions, requests and criticism into a creator briefing.",
+  ],
   "ConnectU-Full": [
     connect,
     "Matching logic",

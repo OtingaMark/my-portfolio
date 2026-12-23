@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { groups } from "./projectData";
 import ProjectPreview, { isFeatured } from "./ProjectPreview";
@@ -43,6 +44,7 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
           stack,
           summary,
           detail,
+          path,
           repo,
           icon: Icon,
           server,
@@ -64,10 +66,20 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
                 <li key={tag}>{tag}</li>
               ))}
             </ul>
-            <details>
-              <summary>Project details</summary>
-              <p>{detail}</p>
-            </details>
+            {path ? (
+              <Link
+                className="case-link"
+                to={path}
+                aria-label={"Project details for " + name}
+              >
+                Project details →
+              </Link>
+            ) : (
+              <details>
+                <summary>Project details</summary>
+                <p>{detail}</p>
+              </details>
+            )}
             <div className="sources">
               <Source
                 name={name}
