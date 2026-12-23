@@ -1,5 +1,13 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
+test("both public downloads contain PDF data", () => {
+  const fs = require("fs");
+  const path = require("path");
+  for (const name of ["Mark-Otinga-CV.pdf", "Forage-Startup-Simulation.pdf"]) {
+    const data = fs.readFileSync(path.join(process.cwd(), "public", name));
+    expect(data.subarray(0, 5).toString()).toBe("%PDF-");
+  }
+});
 test("navigation updates the document and exposes a skip target", () => {
   const meta = document.createElement("meta");
   meta.name = "description";
