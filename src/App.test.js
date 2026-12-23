@@ -1,5 +1,13 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
+test("Experience links the Forage startup simulation to its certificate", () => {
+  window.history.replaceState({}, "", "/experience");
+  render(<App />);
+  expect(screen.getByText("23 December 2026")).toBeVisible();
+  expect(
+    screen.getByRole("link", { name: /View Forage certificate/ }),
+  ).toHaveAttribute("href", "/Forage-Startup-Simulation.pdf");
+});
 test("homepage interests and project and collaboration actions", () => {
   window.history.replaceState({}, "", "/");
   render(<App />);

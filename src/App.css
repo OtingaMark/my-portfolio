@@ -335,3 +335,17 @@ main:focus {
   max-width: 72ch;
   margin-bottom: 0;
 }
+.credential {
+  border-left: 3px solid #66e3bd;
+}
+.credential small {
+  color: #66e3bd;
+}
+.credential h3 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  max-width: 38ch;
+  margin: 16px 0;
+}
+.credential p {
+  max-width: 68ch;
+}
