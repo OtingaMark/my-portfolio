@@ -5,7 +5,10 @@ import { groups, projects as all } from "./projectData";
 import ProjectPreview, { isFeatured } from "./ProjectPreview";
 import "./Projects.css";
 
-const featured = all.filter(isFeatured);
+const featured = [
+  ...all.filter((p) => p.repo === "CommentIQ"),
+  ...all.filter((p) => p.repo !== "CommentIQ" && isFeatured(p)),
+];
 const catalogue = [
   { label: "Featured projects", projects: featured },
   ...groups.map(({ label }) => ({
@@ -22,9 +25,10 @@ const filters = {
     ["Kifuko", "CommentIQ", "CommBank-Web", "ConnectU-Full", "skillx"].includes(
       p.repo,
     ),
-  "Web Applications": (p) => p.category === "Web" || p.repo === "CommentIQ",
+  "Computer Graphics": (p) => p.category === "Computer Graphics",
+  "Web Development": (p) => p.category === "Web" || p.repo === "CommentIQ",
   "Mobile Development": (p) => p.category === "Mobile",
-  "Experiments & Learning": (p) =>
+  "Experiments & Coursework": (p) =>
     !["Completed", "In development"].includes(p.status),
 };
 const categories = Object.keys(filters);
@@ -56,24 +60,25 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
           summary,
           path,
           repo,
-          icon: Icon,
+
           server,
           branch,
         }) => (
           <article key={repo} data-status={status}>
             <ProjectPreview repo={repo} name={name} />
             <div className="row">
-              <Icon size={28} />
               <small>{category}</small>
             </div>
-            <Heading>{name}</Heading>
+            <Heading>
+              <Link to={path}>{name}</Link>
+            </Heading>
             {["Completed", "In development"].includes(status) ? (
               <strong className="project-status">{status}</strong>
             ) : (
               <small>
                 {status.startsWith("Coursework")
-                  ? "Learning project"
-                  : "Experiment"}
+                  ? "Coursework"
+                  : "Experimental"}
               </small>
             )}
             <p>{summary}</p>

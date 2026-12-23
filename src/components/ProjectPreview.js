@@ -1,3 +1,4 @@
+import Cinematic from "./Cinematic";
 import { useRef } from "react";
 import { Maximize2, X } from "lucide-react";
 import connect from "../assets/connectu.png";
@@ -33,10 +34,12 @@ const previews = {
     "C# excerpt rejecting blank or duplicate pocket names.",
   ],
 };
-export const isFeatured = (item) => Object.hasOwn(previews, item.repo);
+export const isFeatured = (item) =>
+  item.repo === "ChickenVillage-3D" || Object.hasOwn(previews, item.repo);
 
 export default function ProjectPreview({ repo, name }) {
   const dialog = useRef(null);
+  if (repo === "ChickenVillage-3D") return <Cinematic compact />;
   if (!previews[repo]) return null;
   const [src, caption, alt] = previews[repo];
   return (

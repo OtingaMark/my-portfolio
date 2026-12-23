@@ -1,3 +1,5 @@
+import Cinematic from "./Cinematic";
+import ModelResults from "./ModelResults";
 import { Link } from "react-router-dom";
 import ProjectPreview, { isFeatured } from "./ProjectPreview";
 import { projects } from "./projectData";
@@ -27,9 +29,12 @@ export default function CaseStudy({ project }) {
         <h1>{name}</h1>
         <p className="lead">{summary}</p>
       </header>
+      {repo === "ChickenVillage-3D" && <Cinematic />}
       <div className="case-body">
         <aside>
-          {isFeatured(project) && <ProjectPreview name={name} repo={repo} />}
+          {repo !== "ChickenVillage-3D" && isFeatured(project) && (
+            <ProjectPreview name={name} repo={repo} />
+          )}
           <small>Technology</small>
           <p>{stack.join(" · ")}</p>
           <div className="actions">
@@ -60,6 +65,7 @@ export default function CaseStudy({ project }) {
           <p>{goal || summary}</p>
           <h2>Implementation</h2>
           <p>{detail}</p>
+          {repo === "SemProject_MLEngine" && <ModelResults />}
           {decision && (
             <>
               <h2>Engineering trade-off</h2>

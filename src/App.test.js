@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from "@testing-library/react";
+import { storyTime } from "./components/Cinematic";
 import App from "./App";
 test("both public downloads contain PDF data", () => {
   const fs = require("fs");
@@ -120,13 +121,14 @@ test("menu, page navigation and project filters", () => {
     expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
   }
   for (const [name, count] of [
-    ["Featured", 5],
-    ["Web Applications", 5],
+    ["Featured", 6],
+    ["Computer Graphics", 1],
+    ["Web Development", 5],
     ["Mobile Development", 4],
     ["Backend Engineering", 5],
     ["AI & Machine Learning", 3],
-    ["Experiments & Learning", 10],
-    ["All", 16],
+    ["Experiments & Coursework", 10],
+    ["All", 17],
   ]) {
     fireEvent.click(screen.getByRole("button", { name }));
     expect(screen.getAllByRole("article")).toHaveLength(count);
@@ -163,7 +165,7 @@ test("catalogue uses current repositories, status labels and combined filters", 
   );
   expect(screen.getByRole("status")).toHaveTextContent("No projects");
   fireEvent.click(screen.getByText("Clear filters"));
-  expect(screen.getAllByRole("article")).toHaveLength(16);
+  expect(screen.getAllByRole("article")).toHaveLength(17);
 });
 test("CommentIQ links to an in-development case study from the catalogue and About", () => {
   window.history.replaceState({}, "", "/projects");
@@ -228,4 +230,14 @@ test("draft validates fields, escapes email content and resets after edits", () 
   expect(screen.getByText(/Open email app/).href).toContain("A%20%26%20B");
   fireEvent.input(email, { target: { value: "changed@example.com" } });
   expect(screen.queryByLabelText("Email draft")).toBeNull();
+});
+
+test("graphics controller follows the original story clock", () => {
+  expect(storyTime(95)).toBe(30);
+  expect(storyTime(115)).toBe(37.5);
+  expect(storyTime(150)).toBe(60);
+  window.history.replaceState({}, "", "/projects/chickenvillage-3d");
+  render(<App />);
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "115" } });
+  expect(screen.getByText(/37.5s/)).toBeVisible();
 });

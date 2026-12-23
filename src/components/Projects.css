@@ -156,7 +156,7 @@
   color: #ffc477;
 }
 .catalogue article:hover {
-  transform: translateY(-3px);
+  border-color: var(--accent);
 }
 .catalogue article {
   transition:
@@ -248,4 +248,112 @@ body:has(dialog[open]) {
 }
 .iq .grid {
   gap: clamp(20px, 4vw, 52px);
+}
+.catalogue.featured article {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  border-radius: 0;
+}
+.catalogue.featured .row small {
+  color: var(--text-secondary);
+}
+.catalogue h3 a {
+  color: var(--text-primary);
+  font: inherit;
+}
+.featured .preview {
+  border: 0;
+  border-radius: 0;
+  background: #242821;
+}
+.preview span {
+  background: var(--bg-secondary);
+  font: 13px monospace;
+}
+.cinema {
+  width: 100%;
+  background: #e4debe;
+  color: #292d21;
+  padding: clamp(18px, 3vw, 38px);
+  margin-bottom: 24px;
+}
+.cinema small,
+.cinema p {
+  color: #3f4834;
+}
+.cinema .duration {
+  font: clamp(4rem, 10vw, 9rem) / 1 Georgia;
+  letter-spacing: -0.075em;
+}
+.cinema em {
+  color: #ac471f;
+}
+.cinema .track {
+  display: flex;
+  gap: 3px;
+  margin: 16px 0 6px;
+}
+.track span {
+  height: 12px;
+  background: #495332;
+}
+.track span:nth-child(even) {
+  background: #b55226;
+}
+.cinema .row span,
+.cinema output {
+  font: 13px monospace;
+}
+.cinema label {
+  margin: 26px 0 10px;
+  font-weight: 600;
+}
+.cinema input {
+  padding: 0;
+  accent-color: #66311a;
+  background: transparent;
+}
+.cinema input:focus-visible {
+  outline-color: #151713;
+}
+.metrics {
+  width: 100%;
+  border-collapse: collapse;
+  font: clamp(0.78rem, 2vw, 1rem) monospace;
+}
+.metrics caption,
+.metrics th,
+.metrics td {
+  text-align: left;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.metrics caption {
+  color: var(--accent);
+}
+@media (min-width: 940px) {
+  .catalogue.featured {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .catalogue.featured article:first-child,
+  .catalogue.featured article:nth-child(6) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 46px;
+  }
+  .featured article:first-child > .preview,
+  .featured article:first-child > .cinema,
+  .featured article:nth-child(6) > .preview {
+    grid-area: 1/1/9/2;
+    align-self: center;
+    margin: 0;
+  }
+  .featured article:first-child h3 {
+    font-size: clamp(2rem, 4vw, 4rem);
+    margin-top: 8px;
+  }
 }

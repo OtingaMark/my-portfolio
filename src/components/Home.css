@@ -126,19 +126,6 @@
     gap: 12px;
   }
 }
-@media (min-width: 1000px) {
-  .featured article:nth-child(5):last-child {
-    grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 48px;
-  }
-  .featured article:nth-child(5):last-child .preview {
-    grid-row: 1/9;
-    align-self: center;
-  }
-}
-
 .hero .role {
   font: 500 0.78rem/1.6 monospace;
   letter-spacing: 0.055em;
