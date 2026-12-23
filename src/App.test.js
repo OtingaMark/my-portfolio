@@ -1,5 +1,18 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
+test("hackathons ask for dates and startup discussions accept an idea without a budget", () => {
+  window.history.replaceState({}, "", "/collaborate");
+  render(<App />);
+  const select = screen.getByLabelText("Preferred collaboration type");
+  fireEvent.change(select, { target: { value: "Hackathon participation" } });
+  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
+  expect(screen.queryByLabelText(/Budget range/)).toBeNull();
+  fireEvent.change(select, {
+    target: { value: "Startup and innovation discussion" },
+  });
+  expect(screen.getByLabelText("Subject")).toBeRequired();
+  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+});
 test("TafutaWorks supports submissions and partnership enquiries", () => {
   window.history.replaceState({}, "", "/tafutaworks");
   render(<App />);

@@ -3,6 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import { email } from "./Contact";
 const options = {
   "Project proposal": "What would you like to build, and who would use it?",
+  "Hackathon participation":
+    "Which hackathon are you entering? Include the event link, dates and the role you’re looking to fill.",
+  "Startup and innovation discussion":
+    "What problem have you noticed, who faces it and what would you like to explore together?",
   "Technical collaboration":
     "Which part of your system could we work on together?",
   "Open-source contribution":
@@ -56,7 +60,12 @@ export default function Collaborate() {
   const [draft, setDraft] = useState(null);
   const [status, setStatus] = useState("");
   const [kind, setKind] = useState("Project proposal");
-  const personal = ["Mentorship", "Networking", "Study group"].includes(kind);
+  const personal = [
+    "Mentorship",
+    "Networking",
+    "Study group",
+    "Startup and innovation discussion",
+  ].includes(kind);
   const version = useRef(0);
   const activeFields = personal
     ? fields.filter(
@@ -68,7 +77,11 @@ export default function Collaborate() {
             "Budget range",
           ].includes(key),
       )
-    : fields;
+    : kind === "Hackathon participation"
+      ? fields.filter(
+          ([key]) => !["Budget range", "Project category"].includes(key),
+        )
+      : fields;
   function submit(event) {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
@@ -97,8 +110,9 @@ export default function Collaborate() {
       <small>Collaborate</small>
       <h1>Work with me.</h1>
       <p className="lead">
-        Bring a project idea, a technical question or an open-source issue. I’m
-        also interested in mentorship and meeting other developers.
+        Invite me to a hackathon, share a startup idea or suggest a project we
+        could build together. I’m also open to technical discussions,
+        open-source contributions and mentorship.
       </p>
       <p>
         This form prepares an email to {email}. Nothing is sent or stored by
