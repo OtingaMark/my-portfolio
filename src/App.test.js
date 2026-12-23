@@ -1,5 +1,20 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
+test("TafutaWorks supports submissions and partnership enquiries", () => {
+  window.history.replaceState({}, "", "/tafutaworks");
+  render(<App />);
+  expect(screen.getByText(/Watch TafutaWorks/)).toHaveAttribute(
+    "href",
+    "https://www.youtube.com/@TafutaWorks",
+  );
+  expect(screen.getByText(/Email a submission/).href).toContain(
+    "mailto:otingamark@gmail.com",
+  );
+  fireEvent.click(screen.getByText("Propose a partnership"));
+  expect(screen.getByLabelText("Project title")).toHaveValue(
+    "TafutaWorks partnership",
+  );
+});
 test("Experience links the Forage startup simulation to its certificate", () => {
   window.history.replaceState({}, "", "/experience");
   render(<App />);
