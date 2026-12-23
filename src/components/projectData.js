@@ -78,6 +78,25 @@ export const groups = [
           "I compared recall and F1 scores by class and used confusion matrices to see which groups the model mixed up.",
       },
       {
+        name: "ChickenVillage-3D",
+        repo: "ChickenVillage-3D",
+        category: "Computer Graphics",
+        icon: Code,
+        stack: [
+          "C++17",
+          "OpenGL 3.3",
+          "GLFW",
+          "GLEW",
+          "GLM",
+          "CMake",
+          "TinyObjLoader",
+        ],
+        summary:
+          "A village built in C++ where a chick hatches, grows up, explores and enters a championship race. The 150-second sequence plays inside the application.",
+        detail:
+          "I built the rendering and animation pipeline around OpenGL 3.3. Vertex and fragment shaders draw indexed meshes using VAOs, VBOs and EBOs. GLM model, view and projection transforms place procedural village geometry and imported OBJ assets. Separate transforms animate the head, wings and legs.",
+      },
+      {
         name: "Personal portfolio",
         category: "Web",
         stack: ["React", "JavaScript", "CSS"],

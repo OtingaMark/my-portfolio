@@ -1,5 +1,38 @@
 import { render, screen, fireEvent } from "@testing-library/react";
+import { storyTime } from "./components/Cinematic";
 import App from "./App";
+test("activity fails gracefully and caches verified pushes after retry", async () => {
+  const original = global.fetch;
+  global.fetch = jest
+    .fn()
+    .mockResolvedValueOnce({ ok: false })
+    .mockResolvedValueOnce({
+      ok: true,
+      json: async () => [
+        {
+          type: "PushEvent",
+          repo: { name: "OtingaMark/Kifuko" },
+          payload: { head: "a".repeat(40) },
+          created_at: "2026-12-22T00:00:00Z",
+          id: "example",
+        },
+      ],
+    });
+  try {
+    window.history.replaceState({}, "", "/building");
+    render(<App />);
+    fireEvent.click(screen.getByText("Load recent pushes"));
+    fireEvent.click(await screen.findByText("Retry"));
+    expect(await screen.findByText(/aaaaaaa/)).toBeVisible();
+    fireEvent.click(screen.getByRole("link", { name: "About" }));
+    fireEvent.click(screen.getByRole("link", { name: "Currently Building" }));
+    fireEvent.click(screen.getByText("Load recent pushes"));
+    expect(await screen.findByText(/aaaaaaa/)).toBeVisible();
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  } finally {
+    global.fetch = original;
+  }
+});
 test("both public downloads contain PDF data", () => {
   const fs = require("fs");
   const path = require("path");
@@ -31,13 +64,13 @@ test("hackathons ask for dates and startup discussions accept an idea without a 
   render(<App />);
   const select = screen.getByLabelText("Preferred collaboration type");
   fireEvent.change(select, { target: { value: "Hackathon participation" } });
-  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
+  expect(screen.getByLabelText(/Expected timeline/)).not.toBeRequired();
   expect(screen.queryByLabelText(/Budget range/)).toBeNull();
   fireEvent.change(select, {
     target: { value: "Startup and innovation discussion" },
   });
   expect(screen.getByLabelText("Subject")).toBeRequired();
-  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+  expect(screen.queryByLabelText(/Expected timeline/)).toBeNull();
 });
 test("TafutaWorks supports submissions and partnership enquiries", () => {
   window.history.replaceState({}, "", "/tafutaworks");
@@ -57,6 +90,7 @@ test("TafutaWorks supports submissions and partnership enquiries", () => {
 test("Experience links the Forage startup simulation to its certificate", () => {
   window.history.replaceState({}, "", "/experience");
   render(<App />);
+  expect(screen.getByAltText(/Forage certificate of completion/)).toBeVisible();
   expect(screen.getByText("23 December 2026")).toBeVisible();
   expect(
     screen.getByRole("link", { name: /View Forage certificate/ }),
@@ -106,26 +140,28 @@ test("menu, page navigation and project filters", () => {
     "TafutaWorks",
     "Contact",
     "Home",
-    "Projects",
+    "Work",
   ]) {
     click(name);
     expect(window.location.pathname).toBe(
       {
         Home: "/",
         Credentials: "/experience",
+        Work: "/projects",
         "Currently Building": "/building",
       }[name] || "/" + name.toLowerCase(),
     );
     expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
   }
   for (const [name, count] of [
-    ["Featured", 5],
-    ["Web Applications", 5],
+    ["Featured", 6],
+    ["Computer Graphics", 1],
+    ["Web Development", 5],
     ["Mobile Development", 4],
     ["Backend Engineering", 5],
     ["AI & Machine Learning", 3],
-    ["Experiments & Learning", 10],
-    ["All", 16],
+    ["Experiments & Coursework", 10],
+    ["All", 17],
   ]) {
     fireEvent.click(screen.getByRole("button", { name }));
     expect(screen.getAllByRole("article")).toHaveLength(count);
@@ -162,7 +198,7 @@ test("catalogue uses current repositories, status labels and combined filters", 
   );
   expect(screen.getByRole("status")).toHaveTextContent("No projects");
   fireEvent.click(screen.getByText("Clear filters"));
-  expect(screen.getAllByRole("article")).toHaveLength(16);
+  expect(screen.getAllByRole("article")).toHaveLength(17);
 });
 test("CommentIQ links to an in-development case study from the catalogue and About", () => {
   window.history.replaceState({}, "", "/projects");
@@ -185,7 +221,7 @@ test("networking inquiries omit project fields and clear old drafts when switchi
   render(<App />);
   const choice = screen.getByLabelText("Preferred collaboration type");
   fireEvent.change(choice, { target: { value: "Networking" } });
-  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+  expect(screen.queryByLabelText(/Expected timeline/)).toBeNull();
   for (const [key, value] of Object.entries({
     "Full name": "Example",
     "Email address": "test@example.org",
@@ -198,7 +234,7 @@ test("networking inquiries omit project fields and clear old drafts when switchi
   expect(screen.getByLabelText("Email draft").value).toContain("Networking");
   fireEvent.change(choice, { target: { value: "Technical collaboration" } });
   expect(screen.queryByLabelText("Email draft")).toBeNull();
-  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
+  expect(screen.getByLabelText(/Expected timeline/)).not.toBeRequired();
 });
 test("draft validates fields, escapes email content and resets after edits", () => {
   window.history.replaceState({}, "", "/collaborate?topic=TafutaWorks");
@@ -219,6 +255,11 @@ test("draft validates fields, escapes email content and resets after edits", () 
       },
     });
   }
+  const url = screen.getByLabelText(/Repository or reference/);
+  fireEvent.input(url, { target: { value: "ftp://example.org" } });
+  expect(url.checkValidity()).toBe(false);
+  fireEvent.input(url, { target: { value: "https://example.org/issues/1" } });
+  expect(url.checkValidity()).toBe(true);
   const email = screen.getByLabelText("Email address");
   expect(email.validity.valid).toBe(false);
   fireEvent.input(email, { target: { value: "test@example.com" } });
@@ -227,4 +268,14 @@ test("draft validates fields, escapes email content and resets after edits", () 
   expect(screen.getByText(/Open email app/).href).toContain("A%20%26%20B");
   fireEvent.input(email, { target: { value: "changed@example.com" } });
   expect(screen.queryByLabelText("Email draft")).toBeNull();
+});
+
+test("graphics controller follows the original story clock", () => {
+  expect(storyTime(95)).toBe(30);
+  expect(storyTime(115)).toBe(37.5);
+  expect(storyTime(150)).toBe(60);
+  window.history.replaceState({}, "", "/projects/chickenvillage-3d");
+  render(<App />);
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "115" } });
+  expect(screen.getByText(/37.5s/)).toBeVisible();
 });

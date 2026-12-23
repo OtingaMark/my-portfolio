@@ -2,6 +2,10 @@ import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { email } from "./Contact";
 const options = {
+  "Existing project contribution":
+    "Which feature or bug needs attention? Include a repository or issue link if you can.",
+  "Technical partnership":
+    "What are you building and what technical responsibilities would we share?",
   "Project proposal": "What would you like to build, and who would use it?",
   "Hackathon participation":
     "Which hackathon are you entering? Include the event link, dates and the role you’re looking to fill.",
@@ -34,7 +38,8 @@ const fields = [
       "Other technical projects",
     ],
   ],
-  ["Expected timeline"],
+  ["Expected timeline", null, true],
+  ["Repository or reference link", "url", true],
   ["Technologies involved", null, true],
   ["Budget range", null, true],
   ["Project description"],
@@ -115,10 +120,12 @@ export default function Collaborate() {
         open-source contributions and mentorship.
       </p>
       <p>
-        This form prepares an email to {email}. Nothing is sent or stored by
-        this site. All fields are required unless marked optional.
+        This form prepares an email to <a href={"mailto:" + email}>{email}</a>.
+        Nothing is sent or stored by this site. All fields are required unless
+        marked optional.
       </p>
       <form
+        method="post"
         onSubmit={submit}
         onChange={() => {
           version.current++;
@@ -178,9 +185,18 @@ export default function Collaborate() {
                 ) : (
                   <input
                     {...props}
-                    type={type === "email" ? "email" : "text"}
+                    type={["email", "url"].includes(type) ? type : "text"}
+                    pattern={
+                      type === "url" ? "[Hh][Tt][Tt][Pp][Ss]?://.+" : undefined
+                    }
+                    title={
+                      type === "url"
+                        ? "Use a full link starting with https:// or http://"
+                        : undefined
+                    }
+                    placeholder={type === "url" ? "https://" : undefined}
                     autoComplete={type || "off"}
-                    maxLength={120}
+                    maxLength={type === "url" ? 500 : 120}
                     defaultValue={
                       name === "Project title" &&
                       params.get("topic") === "TafutaWorks"

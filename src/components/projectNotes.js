@@ -1,4 +1,11 @@
 export const notes = {
+  "ChickenVillage-3D": {
+    goal: "I wanted to tell a story in real time while keeping the camera and playback under the viewer’s control. The challenge was keeping the hatch, character growth and race synchronised with the shots.",
+    decision:
+      "The cinematic controller maps 150 seconds of playback onto a 60-second story clock using piecewise linear interpolation. That lets the camera hold longer on a scene without rewriting every animation. Interpolated camera keyframes follow the action while procedural poses drive the characters.",
+    limit:
+      "The application starts automatically. Space pauses, R restarts and F switches to a manual camera with WASD, mouse look and scroll zoom. The sequence runs in OpenGL. There is no exported MP4, video encoder, general-purpose physics engine, skeletal rig or shadow mapping.",
+  },
   "ConnectU-Full": {
     goal: "Finding a classmate with the same interests is hard when the only place to ask is a busy group chat. I wanted students to start with a shortlist of people they have something in common with.",
     decision:

@@ -1,3 +1,4 @@
+import ProjectPreview from "./ProjectPreview";
 import { Link } from "react-router-dom";
 import diagram from "../assets/commentiq.svg";
 import { commentIQ } from "./projectData";
@@ -11,6 +12,13 @@ export default function CommentIQ() {
       </h1>
       <small>In development · Started 22 December 2026</small>
       <p className="lead">{commentIQ.summary}</p>
+      <figure className="iq-screen">
+        <ProjectPreview repo="CommentIQ" name="CommentIQ" />
+        <figcaption>
+          React workspace running local English rules on synthetic comments. The
+          dashboard shows a single batch.
+        </figcaption>
+      </figure>
       <div className="grid">
         <div>
           <h2>The problem</h2>
@@ -72,9 +80,13 @@ export default function CommentIQ() {
           <h2>Development progress</h2>
           <p>
             The December reliability sprint reported 96 passing backend tests
-            and 20 passing frontend tests. The build supports controlled creator
-            walkthroughs. Unrestricted public deployment still needs
-            authentication, per-user quotas and safeguards for logs and access.
+            and 20 passing frontend tests. I verified both counts on{" "}
+            <a href="https://github.com/OtingaMark/CommentIQ/commit/faea59bdd43c6abd185288502197aae18696293f">
+              the published revision
+            </a>
+            . The build supports controlled creator walkthroughs. Unrestricted
+            public deployment still needs authentication, per-user quotas and
+            safeguards for logs and access.
           </p>
         </div>
       </div>

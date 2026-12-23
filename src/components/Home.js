@@ -45,18 +45,20 @@ export default function Home() {
     <>
       <section className="hero">
         <div>
-          <small className="role">Software developer · Nairobi, Kenya</small>
+          <small className="role">
+            Software Developer / Informatics & Computer Science Student
+          </small>
           <h1>
-            Mark Otinga<span>.</span>
+            Mark <em>Otinga</em>
+            <span>.</span>
           </h1>
           <p>
-            I build backend systems and full-stack applications, and I’m
-            exploring where AI helps people make better decisions. I study
-            Informatics and Computer Science at{" "}
-            <strong>Strathmore University</strong>.
+            I build backend systems and full-stack apps. Right now I’m exploring
+            how AI can help creators find the questions buried in their
+            comments.
           </p>
           <Link className="currently" to="/projects/commentiq">
-            Now building / CommentIQ →
+            In development / CommentIQ →
           </Link>
           <div className="actions">
             <Link className="primary-button" to="/projects">
@@ -71,12 +73,17 @@ export default function Home() {
         </div>
         <div className="portrait">
           <img src={profileImage} fetchPriority="high" alt="Mark Otinga" />
-          <span className="portrait-label">Mark Otinga / Nairobi</span>
+          <span className="portrait-label">Nairobi, Kenya</span>
         </div>
+      </section>
+      <section className="education-line">
+        <strong>Strathmore University</strong>
+        <span>BSc Informatics and Computer Science</span>
+        <span>2024–present · Expected 2028</span>
       </section>
       <section className="selection">
         <div className="row">
-          <h2>Selected projects</h2>
+          <h2>Selected work</h2>
           <Link to="/projects">All projects →</Link>
         </div>
         <Cards />

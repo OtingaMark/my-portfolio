@@ -1,16 +1,17 @@
+import Cinematic from "./Cinematic";
 import { useRef } from "react";
 import { Maximize2, X } from "lucide-react";
 import connect from "../assets/connectu.png";
 import skill from "../assets/skillx.jpg";
 import health from "../assets/healthaware.png";
 import savings from "../assets/kifuko.png";
-import iq from "../assets/commentiq.svg";
+import iq from "../assets/commentiq-dashboard.jpg";
 
 const previews = {
   CommentIQ: [
     iq,
-    "Briefing workflow",
-    "Workflow diagram grouping audience questions, requests and criticism into a creator briefing.",
+    "Local walkthrough · synthetic comments",
+    "CommentIQ dashboard showing the local feedback briefing for a synthetic sample.",
   ],
   "ConnectU-Full": [
     connect,
@@ -33,10 +34,12 @@ const previews = {
     "C# excerpt rejecting blank or duplicate pocket names.",
   ],
 };
-export const isFeatured = (item) => Object.hasOwn(previews, item.repo);
+export const isFeatured = (item) =>
+  item.repo === "ChickenVillage-3D" || Object.hasOwn(previews, item.repo);
 
 export default function ProjectPreview({ repo, name }) {
   const dialog = useRef(null);
+  if (repo === "ChickenVillage-3D") return <Cinematic compact />;
   if (!previews[repo]) return null;
   const [src, caption, alt] = previews[repo];
   return (

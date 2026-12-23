@@ -8,7 +8,10 @@ export default function About() {
       <p className="lead">
         I’m Mark, a software developer in Nairobi. I enjoy following a feature
         from the first interface sketch to the database query behind it, then
-        testing what happens when someone uses it in an unexpected way.
+        testing what happens when someone uses it in an unexpected way. At
+        Strathmore I’ve moved between study groups in Laravel, mobile interfaces
+        in Kotlin and a village rendered in OpenGL. I’d like to keep building
+        useful products with people who ask good questions.
       </p>
       <div className="grid">
         <article>
@@ -36,7 +39,7 @@ export default function About() {
           <Link to="/experience">Explore my training →</Link>
         </article>
       </div>
-      <h2>What I’m learning now</h2>
+      <h2>What I’m learning and exploring now</h2>
       <p className="lead">
         I’m learning how to trace AI summaries back to their sources and how to
         handle failed transfers in financial software. I also use small
