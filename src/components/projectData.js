@@ -15,6 +15,24 @@ import {
   Map,
 } from "lucide-react";
 
+export const commentIQ = {
+  name: "CommentIQ",
+  repo: "CommentIQ",
+  icon: MessageCircle,
+  category: "Artificial Intelligence / NLP",
+  stack: [
+    "React",
+    "Vite",
+    "FastAPI",
+    "Python",
+    "Pydantic",
+    "Gemini AI",
+    "YouTube Data API v3",
+  ],
+  summary:
+    "An AI-assisted tool for creators that turns YouTube or pasted comments into a briefing on audience sentiment, repeated questions and ideas for future content.",
+  path: "/projects/commentiq",
+};
 export const groups = [
   {
     label: "Completed",
@@ -28,7 +46,7 @@ export const groups = [
         summary:
           "A student peer-learning platform for finding study partners and connecting with classmates.",
         detail:
-          "Student profiles feed a peer-matching system that compares course information. Students can explore matches and message one another.",
+          "I worked on student profiles and matching in Laravel. The matching logic compares courses and shared interests so students can find a classmate to message.",
       },
       {
         name: "SkillX",
@@ -45,7 +63,7 @@ export const groups = [
         summary:
           "A skill-exchange project built around a simple idea. Students earn points by teaching and use them to learn from others.",
         detail:
-          "The development2 branch separates the shared Kotlin and Compose code from the Ktor server. It includes Firebase integration and models for points and lessons.",
+          "I developed the Android app during Shipaton and worked on moving shared logic into Kotlin Multiplatform. The development2 branch separates the Compose interface from the Ktor server and includes Firebase integration.",
         branch: "development2",
       },
       {
@@ -68,13 +86,14 @@ export const groups = [
         summary:
           "A responsive portfolio for exploring my software projects and proposing collaborations.",
         detail:
-          "React Router handles navigation. The inquiry form prepares an email draft locally.",
+          "I built reusable React cards, combined category and technology filters, and a project enquiry form that prepares an email draft on the visitor’s device.",
       },
     ],
   },
   {
     label: "In development",
     projects: [
+      commentIQ,
       {
         name: "Kifuko",
         category: "Backend",
@@ -84,7 +103,7 @@ export const groups = [
         summary:
           "A smart savings app that separates money into named pockets for different goals.",
         detail:
-          "The pocket manager creates, lists and retrieves pockets by name. It validates transfers and returns an operation result.",
+          "I implemented named pockets and tested creation with valid and empty names. The pocket manager also checks transfers and returns the result so the caller can handle a rejected request.",
       },
     ],
   },
@@ -101,7 +120,7 @@ export const groups = [
         summary:
           "A Forage software engineering simulation extending an existing savings goal tracker.",
         detail:
-          "The React client manages goals in Redux. The .NET server includes goal services, controllers and tests.",
+          "I updated the React/Redux client and .NET backend, changed client requests and wrote tests before preparing a pull request.",
       },
       {
         name: "Campus Explorer",
@@ -206,3 +225,12 @@ export const groups = [
     ],
   },
 ];
+export const projects = groups.flatMap(({ label, projects }) =>
+  projects.map((project) => ({
+    ...project,
+    status: label,
+    path:
+      project.path ||
+      "/projects/" + project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+  })),
+);

@@ -1,140 +1,138 @@
 .hero {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 8%;
   align-items: center;
-  gap: 6%;
-  padding-block: clamp(40px, 5vw, 76px);
-  background: radial-gradient(ellipse at 80% 48%, #1253fa24, transparent 47%);
+  padding-block: clamp(40px, 6vw, 90px);
 }
 .hero h1 {
-  font-size: clamp(3rem, 7vw, 6.4rem);
-  margin: 22px 0 0;
-}
-.hero .role {
-  max-width: 50ch;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.hero .role::before {
-  content: "";
-  width: 36px;
-  height: 2px;
-  background: currentColor;
-}
-.hero strong {
-  color: var(--text-primary);
-}
-.interests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 28px;
-}
-.interests button {
-  font-size: 0.875rem;
-  padding: 10px 12px;
-  border-radius: 24px;
-  transition:
-    background 200ms,
-    border-color 200ms;
-}
-.interest-copy {
-  display: grid;
-  min-height: 5.4em;
-}
-.interest-copy span {
-  animation: rise 300ms both;
+  font-size: clamp(3.3rem, 7.6vw, 6.6rem);
+  margin: 18px 0 26px;
+  letter-spacing: -0.07em;
 }
 .hero p {
-  max-width: 55ch;
-  font-size: 1.08rem;
+  max-width: 51ch;
+  font-size: clamp(1rem, 1.4vw, 1.19rem);
+  line-height: 1.7;
+}
+.hero strong {
+  color: white;
 }
 .hero .actions:last-child a {
-  color: #c4d2e1;
+  color: #bdcad5;
   font-size: 0.94rem;
 }
-.hero .actions:last-child a:hover {
-  color: var(--accent);
+.currently,
+.work-list small {
+  color: #72e3b6;
+}
+.currently {
+  font-size: 0.94rem;
+  margin: 6px 0;
 }
 .portrait {
   position: relative;
-  margin: 32px;
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 110px #18bdf225;
-}
-.portrait:before {
-  content: "";
-  position: absolute;
-  inset: -29px;
-  border: 1px solid #18bdf280;
-  border-radius: inherit;
-  border-style: dashed;
-  opacity: 0.48;
-}
-.orbit {
-  position: absolute;
-  inset: -15px;
-  border-radius: 50%;
-  border: 1px solid #4379f5;
-  animation: orbit 4.8s ease-out both;
-  transform: rotate(38deg);
-}
-.orbit:after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -5px;
-  width: 10px;
-  height: 10px;
-  background: #79edff;
-  border-radius: 50%;
-  box-shadow: 0 0 20px 4px #208dff;
-}
-@keyframes orbit {
-  from {
-    transform: rotate(-240deg);
-  }
+  margin: 0 18px 20px 0;
 }
 .portrait img {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4/5;
   object-fit: cover;
-  object-position: center 32%;
-  border-radius: inherit;
-  position: relative;
+  object-position: center 30%;
+  border-radius: 2px;
+  box-shadow: 14px 14px 0 #17302e;
 }
-@media (max-width: 800px) {
+.portrait-label {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  background: #080b10;
+  padding: 12px 18px 8px 0;
+  color: #c4d3db;
+  font: 13px monospace;
+}
+.work-list > div,
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.work-list > div {
+  grid-template-columns: 1fr 2fr auto;
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+  align-items: center;
+  gap: 4%;
+}
+.work-list p,
+.work-list h3 {
+  margin: 0;
+}
+.work-list h3 a {
+  font-size: 1.5rem;
+  color: white;
+  letter-spacing: -0.03em;
+}
+.work-list span {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  color: #c3d2df;
+}
+.interests {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.interests button {
+  padding: 10px;
+  font-size: 0.9rem;
+}
+.interest-copy span {
+  display: block;
+  animation: rise 0.3s both;
+}
+@media (max-width: 850px) {
   .hero {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: start;
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
   .portrait {
-    width: 155px;
-    margin: 28px auto;
+    grid-row: 1;
+    width: 130px;
+    margin: 0;
+  }
+  .portrait img {
+    aspect-ratio: 1;
+  }
+  .portrait-label {
+    display: none;
+  }
+  .notes,
+  .work-list > div {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .notes {
+    gap: 40px;
+  }
+  .hero h1 {
+    font-size: clamp(2.85rem, 12vw, 5rem);
   }
   .hero .actions {
     gap: 12px;
   }
 }
-@media (max-width: 480px) {
-  .hero {
-    gap: 16px;
-    padding-block: 28px;
+@media (min-width: 1000px) {
+  .featured article:nth-child(5):last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
   }
-  .portrait {
-    width: 112px;
-  }
-  .hero .primary-button,
-  .hero .secondary {
-    width: 100%;
-    justify-content: center;
-  }
-  .interest-copy {
-    min-height: 7.2em;
+  .featured article:nth-child(5):last-child .preview {
+    grid-row: 1/9;
+    align-self: center;
   }
 }

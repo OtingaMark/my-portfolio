@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { commentIQ } from "./projectData";
 export default function About() {
   return (
     <section>
@@ -35,19 +36,42 @@ export default function About() {
           <Link to="/experience">Explore my training →</Link>
         </article>
       </div>
-      <article className="building">
-        <small>Currently building</small>
-        <h2>Kifuko</h2>
-        <p>
-          I’m building a C# and .NET savings app where each goal gets its own
-          pocket. I’ve been working on how to handle duplicate names, empty
-          input and transfers between pockets.
-        </p>
-        <div className="actions">
-          <a href="https://github.com/OtingaMark/Kifuko">Explore the code ↗</a>
-          <Link to="/collaborate">Build with me →</Link>
-        </div>
-      </article>
+      <h2>What I’m learning now</h2>
+      <p className="lead">
+        I’m learning how to trace AI summaries back to their sources and how to
+        handle failed transfers in financial software. I also use small
+        developer tools and tests to reproduce bugs before I try to fix them.
+      </p>
+      <p>
+        I work across Python, C# and .NET, PHP and Laravel, React, JavaScript,
+        TypeScript, Kotlin and SQL. Mobile development and fintech keep giving
+        me new reasons to explore those tools.
+      </p>
+      <Link to="/skills">See my technical skills →</Link>
+      <h2>Currently building</h2>
+      <div className="grid">
+        <article className="building">
+          <small>In development · AI / NLP</small>
+          <h3>CommentIQ</h3>
+          <p>{commentIQ.summary}</p>
+          <Link to={commentIQ.path}>Project details →</Link>
+        </article>
+        <article className="building">
+          <small>In development · Backend</small>
+          <h3>Kifuko</h3>
+          <p>
+            I’m building a C# and .NET savings app where each goal gets its own
+            pocket. I’ve been working on how to handle duplicate names, empty
+            input and transfers between pockets.
+          </p>
+          <div className="actions">
+            <a href="https://github.com/OtingaMark/Kifuko">
+              Explore the code ↗
+            </a>
+            <Link to="/collaborate">Build with me →</Link>
+          </div>
+        </article>
+      </div>
     </section>
   );
 }

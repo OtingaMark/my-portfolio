@@ -4,8 +4,14 @@ import connect from "../assets/connectu.png";
 import skill from "../assets/skillx.jpg";
 import health from "../assets/healthaware.png";
 import savings from "../assets/kifuko.png";
+import iq from "../assets/commentiq.svg";
 
 const previews = {
+  CommentIQ: [
+    iq,
+    "Briefing workflow",
+    "Workflow diagram grouping audience questions, requests and criticism into a creator briefing.",
+  ],
   "ConnectU-Full": [
     connect,
     "Matching logic",
@@ -61,7 +67,7 @@ export default function ProjectPreview({ repo, name }) {
         </div>
         <img src={src} loading="lazy" alt={alt} />
         <a href={src} target="_blank" rel="noreferrer">
-          Open original image ↗
+          Open {name} image in a new tab ↗
         </a>
       </dialog>
     </>

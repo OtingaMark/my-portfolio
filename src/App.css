@@ -169,7 +169,7 @@ summary:hover {
 }
 article,
 form {
-  background: linear-gradient(135deg, #171e2b, #101620);
+  background: #10161e;
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: clamp(20px, 3vw, 32px);
@@ -305,7 +305,7 @@ main:focus {
 }
 .building {
   margin-top: 24px;
-  background: linear-gradient(120deg, #101827, #103061);
+  background: #101c1e;
 }
 .building .actions {
   margin-bottom: 0;
@@ -334,4 +334,70 @@ main:focus {
 .timeline p {
   max-width: 72ch;
   margin-bottom: 0;
+}
+.credential {
+  border-left: 3px solid #66e3bd;
+}
+.credential small {
+  color: #66e3bd;
+}
+.credential h3 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  max-width: 38ch;
+  margin: 16px 0;
+}
+.credential p {
+  max-width: 68ch;
+}
+.tafuta {
+  --accent: #66e3bd;
+}
+.tafuta h1 {
+  font-size: clamp(2rem, 10vw, 5rem);
+  margin-bottom: 8px;
+}
+.tafuta .tagline {
+  color: var(--accent);
+  font-size: clamp(1.15rem, 3vw, 1.75rem);
+}
+.coverage {
+  margin: 42px 0;
+  border-bottom: 1px solid var(--border);
+}
+.coverage > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+.coverage h2,
+.coverage p {
+  margin: 0;
+}
+.coverage h2 {
+  font-size: 1.5rem;
+}
+footer.row {
+  max-width: 1200px;
+  margin: auto;
+  padding: 28px;
+  gap: 24px;
+  color: #b6c4d1;
+}
+footer span {
+  margin-right: auto;
+}
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-150%);
+  z-index: 1100;
+  background: #081423;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+.skip:focus {
+  transform: none;
 }

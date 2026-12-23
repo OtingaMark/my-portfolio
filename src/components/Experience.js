@@ -29,6 +29,25 @@ export default function Experience() {
     <section>
       <small>Simulations and learning</small>
       <h1>Experience</h1>
+      <h2>Certifications &amp; Professional Development</h2>
+      <article className="credential">
+        <small>
+          Forage · <time dateTime="2026-12-23">23 December 2026</time>
+        </small>
+        <h3>Working as a Software Engineer at a Start Up Job Simulation</h3>
+        <p>
+          I updated the frontend in response to feedback, changed the backend to
+          support new features and analysed the latest feature releases.
+        </p>
+        <a
+          className="primary-button"
+          href="/Forage-Startup-Simulation.pdf"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View Forage certificate (PDF) ↗
+        </a>
+      </article>
       <div className="timeline">
         {entries.map(([date, name, title, text]) => (
           <article key={name}>

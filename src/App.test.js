@@ -1,5 +1,67 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
+test("both public downloads contain PDF data", () => {
+  const fs = require("fs");
+  const path = require("path");
+  for (const name of ["Mark-Otinga-CV.pdf", "Forage-Startup-Simulation.pdf"]) {
+    const data = fs.readFileSync(path.join(process.cwd(), "public", name));
+    expect(data.subarray(0, 5).toString()).toBe("%PDF-");
+  }
+});
+test("navigation updates the document and exposes a skip target", () => {
+  const meta = document.createElement("meta");
+  meta.name = "description";
+  document.head.appendChild(meta);
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  expect(screen.getByText("Skip to content")).toHaveAttribute(
+    "href",
+    "#content",
+  );
+  expect(screen.getByRole("main")).toHaveAttribute("id", "content");
+  fireEvent.click(
+    screen.getByRole("link", { name: "Project details for CommentIQ" }),
+  );
+  expect(document.title).toMatch(/^CommentIQ/);
+  expect(meta.content).toContain("in-development");
+  meta.remove();
+});
+test("hackathons ask for dates and startup discussions accept an idea without a budget", () => {
+  window.history.replaceState({}, "", "/collaborate");
+  render(<App />);
+  const select = screen.getByLabelText("Preferred collaboration type");
+  fireEvent.change(select, { target: { value: "Hackathon participation" } });
+  expect(screen.getByLabelText("Expected timeline")).toBeRequired();
+  expect(screen.queryByLabelText(/Budget range/)).toBeNull();
+  fireEvent.change(select, {
+    target: { value: "Startup and innovation discussion" },
+  });
+  expect(screen.getByLabelText("Subject")).toBeRequired();
+  expect(screen.queryByLabelText("Expected timeline")).toBeNull();
+});
+test("TafutaWorks supports submissions and partnership enquiries", () => {
+  window.history.replaceState({}, "", "/tafutaworks");
+  render(<App />);
+  expect(screen.getByText(/Watch TafutaWorks/)).toHaveAttribute(
+    "href",
+    "https://www.youtube.com/@TafutaWorks",
+  );
+  expect(screen.getByText(/Email a submission/).href).toContain(
+    "mailto:otingamark@gmail.com",
+  );
+  fireEvent.click(screen.getByText("Propose a partnership"));
+  expect(screen.getByLabelText("Project title")).toHaveValue(
+    "TafutaWorks partnership",
+  );
+});
+test("Experience links the Forage startup simulation to its certificate", () => {
+  window.history.replaceState({}, "", "/experience");
+  render(<App />);
+  expect(screen.getByText("23 December 2026")).toBeVisible();
+  expect(
+    screen.getByRole("link", { name: /View Forage certificate/ }),
+  ).toHaveAttribute("href", "/Forage-Startup-Simulation.pdf");
+});
 test("homepage interests and project and collaboration actions", () => {
   window.history.replaceState({}, "", "/");
   render(<App />);
@@ -7,7 +69,7 @@ test("homepage interests and project and collaboration actions", () => {
   const cv = screen.getByRole("link", { name: "Download CV" });
   expect(cv).toHaveAttribute("download");
   expect(cv).toHaveAttribute("href", "/Mark-Otinga-CV.pdf");
-  expect(screen.getAllByRole("button", { name: /^Enlarge / })).toHaveLength(4);
+  expect(screen.getAllByRole("button", { name: /^Enlarge / })).toHaveLength(5);
   expect(screen.getByText("Kifuko").closest("article")).toHaveTextContent(
     "In development",
   );
@@ -39,7 +101,8 @@ test("menu, page navigation and project filters", () => {
   for (const name of [
     "About",
     "Skills",
-    "Experience",
+    "Credentials",
+    "Currently Building",
     "TafutaWorks",
     "Contact",
     "Home",
@@ -47,19 +110,22 @@ test("menu, page navigation and project filters", () => {
   ]) {
     click(name);
     expect(window.location.pathname).toBe(
-      name === "Home" ? "/" : "/" + name.toLowerCase(),
+      {
+        Home: "/",
+        Credentials: "/experience",
+        "Currently Building": "/building",
+      }[name] || "/" + name.toLowerCase(),
     );
     expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
   }
   for (const [name, count] of [
-    ["Web", 4],
-    ["Mobile", 4],
-    ["Backend", 1],
-    ["AI & data", 2],
-    ["Algorithms", 2],
-    ["Desktop", 1],
-    ["Systems", 1],
-    ["All", 15],
+    ["Featured", 5],
+    ["Web Applications", 5],
+    ["Mobile Development", 4],
+    ["Backend Engineering", 5],
+    ["AI & Machine Learning", 3],
+    ["Experiments & Learning", 10],
+    ["All", 16],
   ]) {
     fireEvent.click(screen.getByRole("button", { name }));
     expect(screen.getAllByRole("article")).toHaveLength(count);
@@ -91,10 +157,28 @@ test("catalogue uses current repositories, status labels and combined filters", 
     target: { value: "Firebase" },
   });
   expect(screen.getAllByRole("article")).toHaveLength(2);
-  fireEvent.click(screen.getByRole("button", { name: "Backend" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "AI & Machine Learning" }),
+  );
   expect(screen.getByRole("status")).toHaveTextContent("No projects");
   fireEvent.click(screen.getByText("Clear filters"));
-  expect(screen.getAllByRole("article")).toHaveLength(15);
+  expect(screen.getAllByRole("article")).toHaveLength(16);
+});
+test("CommentIQ links to an in-development case study from the catalogue and About", () => {
+  window.history.replaceState({}, "", "/projects");
+  render(<App />);
+  fireEvent.change(screen.getByLabelText("Technology"), {
+    target: { value: "Gemini AI" },
+  });
+  expect(screen.getByRole("article")).toHaveTextContent("In development");
+  fireEvent.click(
+    screen.getByRole("link", { name: "Project details for CommentIQ" }),
+  );
+  expect(screen.getByText(/96 passing backend/)).toBeVisible();
+  expect(screen.getByText("Planned work")).toBeVisible();
+  fireEvent.click(screen.getByText("About"));
+  fireEvent.click(screen.getByText(/Project details/));
+  expect(window.location.pathname).toBe("/projects/commentiq");
 });
 test("networking inquiries omit project fields and clear old drafts when switching intent", () => {
   window.history.replaceState({}, "", "/collaborate");

@@ -7,11 +7,9 @@ const links = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "Projects", path: "/projects" },
+  { name: "Currently Building", path: "/building" },
   { name: "TafutaWorks", path: "/tafutaworks" },
-  { name: "Experience", path: "/experience" },
-  { name: "Collaborate", path: "/collaborate" },
-  { name: "Skills", path: "/skills" },
-  { name: "Contact", path: "/contact" },
+  { name: "Credentials", path: "/experience" },
 ];
 
 function Navbar() {
@@ -71,7 +69,7 @@ function Navbar() {
           ))}
 
           <NavLink to="/collaborate" className="nav-cta">
-            Let's talk <ArrowUpRight size={16} />
+            Collaborate <ArrowUpRight size={16} />
           </NavLink>
         </div>
       </nav>

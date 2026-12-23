@@ -12,7 +12,16 @@ Run npm ci then npm start. Open http://localhost:3000.
 
 ## Content
 
-src/App.js handles routing and titles. Shared styles live in src/App.css. Edit pages in src/components. Update project groups, categories and technologies in projectData.js. ProjectPreview.js maps featured repositories to local images for Home and Projects. The SkillX board comes from development2/images/image1.jpeg. HealthAware uses the saved feature importance output of CatBoost_Final.ipynb. The other captures show excerpts from PeerMatchingController.php and PocketManager.cs. Replace null entries in TafutaWorks.js with approved material. Experience.js distinguishes simulations from employment.
+src/App.js handles routing, titles and page descriptions. Shared styles live in src/App.css. Edit pages in src/components. Update project groups, categories and technologies in projectData.js. ProjectPreview.js maps featured repositories to local images for Home and Projects.
+
+- The SkillX board comes from development2/images/image1.jpeg. HealthAware uses the saved feature importance output of CatBoost_Final.ipynb. ConnectU and Kifuko show excerpts from PeerMatchingController.php and PocketManager.cs.
+- CommentIQ uses a concept diagram in src/assets/commentiq.svg. Its dedicated page is /projects/commentiq. Keep its development status, implementation notes and reported test counts aligned with the CommentIQ development log. The portfolio never calls the analysis API.
+- Experience links to public/Forage-Startup-Simulation.pdf. The CV is public/Mark-Otinga-CV.pdf. Treat both as public downloads and review replacements before committing.
+- TafutaWorks links to the initiative’s YouTube channel and offers an email submission or a prefilled partnership enquiry.
+
+## Release checks
+
+Run the test suite and production build. Verify that deep links resolve to the React app and PDF links return the documents. For a local preview when port 3000 is occupied, set the PORT environment variable before starting the development server.
 
 ## Inquiries
 
