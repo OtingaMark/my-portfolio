@@ -4,18 +4,24 @@ React 19, React Router 7, Lucide and Create React App. Tested with Node 24.
 
 ## Setup
 
-Run npm ci then npm start. Open http://localhost:3000.
+Use Node 24 and npm ci, then npm start for development.
 
 - npm test -- --watchAll=false --runInBand runs navigation, filters and draft tests.
-- npm run build creates build/. Serve at the domain root with unknown routes rewritten to index.html.
+- npm run build creates static HTML for every route in build/ and hydrates the same React components on navigation. Preview with python -m http.server 3099 --directory build.
 - npm audit lists advisories. Review react-scripts before deployment. Recheck the Jest mapping for react-router/dom when updating the runner.
+
+## Deployment
+
+Netlify uses netlify.toml, Node 24 and the existing production branch. The prerender script uses Node module hooks, the Babel tools already in the CRA dependency tree and the asset manifest. Use the complete npm run build command. Static routes resolve to their own index.html, so avoid a forced rewrite to the homepage. The sitemap and canonicals use https://markotinga.netlify.app. Fingerprinted files have immutable cache headers.
+
+The public activity feed only requests GitHub after a visitor clicks. Successful responses are cached in memory for 15 minutes. It requires no secrets.
 
 ## Content
 
 src/App.js handles routing, titles and page descriptions. Shared styles live in src/App.css. Edit pages in src/components. Update project groups, categories and technologies in projectData.js. ProjectPreview.js maps featured repositories to local images for Home and Projects.
 
 - The SkillX board comes from development2/images/image1.jpeg. HealthAware uses the saved feature importance output of CatBoost_Final.ipynb. ConnectU and Kifuko show excerpts from PeerMatchingController.php and PocketManager.cs.
-- CommentIQ uses a concept diagram in src/assets/commentiq.svg. Its dedicated page is /projects/commentiq. Keep its development status, implementation notes and reported test counts aligned with the CommentIQ development log. The portfolio never calls the analysis API.
+- CommentIQ shows the actual local React workspace using synthetic data, alongside a workflow diagram. ChickenVillage-3D uses the timing table from CinematicController.cpp. Its dedicated page is /projects/commentiq. Keep its development status, implementation notes and reported test counts aligned with the CommentIQ development log. The portfolio never calls the analysis API.
 - Experience links to public/Forage-Startup-Simulation.pdf. The CV is public/Mark-Otinga-CV.pdf. Treat both as public downloads and review replacements before committing.
 - TafutaWorks links to the initiative’s YouTube channel and offers an email submission or a prefilled partnership enquiry.
 

@@ -27,7 +27,7 @@ export function WorkList() {
             </p>
             <a
               href={"https://github.com/OtingaMark/" + p.repo}
-              aria-label={"Source for " + p.name}
+              aria-label={"GitHub ↗ for " + p.name}
             >
               GitHub ↗
             </a>
@@ -55,6 +55,7 @@ export default function Building() {
     <section>
       <small>Development journal</small>
       <h1>Currently Building</h1>
+      <h2>Active projects and initiatives</h2>
       <WorkList />
       <Activity />
     </section>

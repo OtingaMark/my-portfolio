@@ -20,7 +20,7 @@ import Experience from "./components/Experience";
 import TafutaWorks from "./components/TafutaWorks";
 import Contact from "./components/Contact";
 import "./App.css";
-const pages = {
+export const pages = {
   ...Object.fromEntries(
     projects.map((project) => [
       project.path,
@@ -59,17 +59,56 @@ const descriptions = {
     "Propose a project, hackathon team, open-source contribution or startup discussion with Mark Otinga.",
   "/contact": "Contact Mark Otinga by email, GitHub or LinkedIn.",
 };
+
+export const site = "https://markotinga.netlify.app";
+const titles = {
+  ...Object.fromEntries(projects.map((p) => [p.path, p.name])),
+  "/about": "About",
+  "/building": "Currently Building",
+  "/projects": "Work and project archive",
+  "/skills": "Technical skills",
+  "/experience": "Credentials and professional development",
+  "/tafutaworks": "TafutaWorks",
+  "/collaborate": "Collaborate",
+  "/contact": "Contact",
+};
+export function metadata(path) {
+  const title =
+    (path === "/" ? "" : (titles[path] || "Page unavailable") + " | ") +
+    "Mark Otinga • Software Developer";
+  return {
+    title,
+    description: descriptions[path] || descriptions["/"],
+    url: site + path + (path === "/" ? "" : "/"),
+  };
+}
 function Content() {
   const { pathname } = useLocation();
   const main = useRef();
   useEffect(() => {
     const path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
-    const page =
-      path === "/" ? "" : main.current.querySelector("h1").textContent + " | ";
-    document.title = page + "Mark Otinga • Software Developer";
-    const description = document.querySelector('meta[name="description"]');
-    if (description)
-      description.content = descriptions[path] || descriptions["/"];
+    const { title, description, url } = metadata(path);
+    document.title = title;
+    document
+      .querySelector('meta[property="og:type"]')
+      ?.setAttribute(
+        "content",
+        path.startsWith("/projects/") ? "article" : "website",
+      );
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    for (const [key, value] of Object.entries({ title, description, url })) {
+      document
+        .querySelectorAll(
+          'meta[name="' +
+            key +
+            '"],meta[property="og:' +
+            key +
+            '"],meta[name="twitter:' +
+            key +
+            '"]',
+        )
+        .forEach((el) => (el.content = value));
+    }
     main.current.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -99,9 +138,9 @@ function Content() {
     </main>
   );
 }
-export default function App() {
+export function Layout() {
   return (
-    <BrowserRouter>
+    <>
       <a className="skip" href="#content">
         Skip to content
       </a>
@@ -112,6 +151,14 @@ export default function App() {
         <Link to="/skills">Skills</Link>
         <Link to="/experience">Credentials</Link>
       </footer>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Layout />
     </BrowserRouter>
   );
 }
