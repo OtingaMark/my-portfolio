@@ -357,3 +357,23 @@ body:has(dialog[open]) {
     margin-top: 8px;
   }
 }
+
+.iq-screen {
+  margin: 40px 0;
+  max-width: 960px;
+}
+.iq-screen .preview {
+  display: block;
+  margin: 0;
+}
+.iq-screen img {
+  aspect-ratio: 3/2;
+  object-fit: contain;
+}
+.iq-screen figcaption {
+  margin-top: 10px;
+  color: var(--text-secondary);
+}
+.featured article .preview:has(img[src*="commentiq-dashboard"]) img {
+  aspect-ratio: 3/2;
+}
