@@ -1,3 +1,4 @@
+import certificate from "../assets/forage.jpg";
 const entries = [
   [
     "December 21, 2026",
@@ -28,31 +29,53 @@ export default function Experience() {
   return (
     <section>
       <small>Simulations and learning</small>
-      <h1>Experience</h1>
+      <h1>Credentials</h1>
+      <p className="lead">
+        I’m studying for a BSc in Informatics and Computer Science at Strathmore
+        University. I started in July 2024 and expect to graduate in August
+        2028.
+      </p>
       <h2>Certifications &amp; Professional Development</h2>
       <article className="credential">
-        <small>
-          Forage · <time dateTime="2026-12-23">23 December 2026</time>
-        </small>
-        <h3>Working as a Software Engineer at a Start Up Job Simulation</h3>
-        <p>
-          I updated the frontend in response to feedback, changed the backend to
-          support new features and analysed the latest feature releases.
-        </p>
         <a
-          className="primary-button"
           href="/Forage-Startup-Simulation.pdf"
+          aria-label="Open original certificate PDF"
           target="_blank"
           rel="noreferrer"
         >
-          View Forage certificate (PDF) ↗
+          <img
+            src={certificate}
+            loading="lazy"
+            width="1053"
+            height="745"
+            alt="Forage certificate of completion for Mark Otinga"
+          />
         </a>
+        <div>
+          <small>
+            Forage · <time dateTime="2026-12-23">23 December 2026</time>
+          </small>
+          <h3>Working as a Software Engineer at a Start Up Job Simulation</h3>
+          <p>
+            I updated the frontend in response to feedback, changed the backend
+            to support new features and analysed the latest feature releases.
+          </p>
+          <a
+            className="primary-button"
+            href="/Forage-Startup-Simulation.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View Forage certificate (PDF) ↗
+          </a>
+        </div>
       </article>
+      <h2>Simulations and coursework</h2>
       <div className="timeline">
         {entries.map(([date, name, title, text]) => (
           <article key={name}>
             <small>{date}</small>
-            <h2>{name}</h2>
+            <h3>{name}</h3>
             <strong>{title}</strong>
             <p>{text}</p>
           </article>

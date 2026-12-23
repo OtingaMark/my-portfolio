@@ -58,6 +58,7 @@ test("TafutaWorks supports submissions and partnership enquiries", () => {
 test("Experience links the Forage startup simulation to its certificate", () => {
   window.history.replaceState({}, "", "/experience");
   render(<App />);
+  expect(screen.getByAltText(/Forage certificate of completion/)).toBeVisible();
   expect(screen.getByText("23 December 2026")).toBeVisible();
   expect(
     screen.getByRole("link", { name: /View Forage certificate/ }),

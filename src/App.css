@@ -312,12 +312,15 @@ main:focus {
   margin: 40px 0 56px;
 }
 .timeline article {
+  background: none;
+  border: 0;
+  padding-block: 12px;
   position: relative;
 }
 .timeline article::before {
   content: "";
   position: absolute;
-  top: 36px;
+  top: 20px;
   left: -31px;
   width: 11px;
   height: 11px;
@@ -329,7 +332,16 @@ main:focus {
   margin-bottom: 0;
 }
 .credential {
-  border-left: 3px solid #66e3bd;
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 32px;
+  margin-bottom: 58px;
+  border-left: 3px solid var(--accent);
+}
+.credential img {
+  width: 100%;
+  height: auto;
 }
 .credential small {
   color: #66e3bd;
