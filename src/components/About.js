@@ -51,10 +51,10 @@ export default function About() {
         me new reasons to explore those tools.
       </p>
       <Link to="/skills">See my technical skills →</Link>
-      <h2>Currently building</h2>
+      <h2>Recent work</h2>
       <div className="grid">
         <article className="building">
-          <small>In development · AI / NLP</small>
+          <small>ForgeHacks submission completed · Prototype</small>
           <h3>CommentIQ</h3>
           <p>{commentIQ.summary}</p>
           <Link to={commentIQ.path}>Project details →</Link>

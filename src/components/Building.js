@@ -3,8 +3,6 @@ import Activity from "./Activity";
 import { projects } from "./projectData";
 
 const updates = {
-  CommentIQ:
-    "I linked briefing findings to the comments behind them and added a session ledger for follow-up decisions.",
   Kifuko:
     "I added checks for insufficient funds and destination capacity before money moves between named pockets.",
 };

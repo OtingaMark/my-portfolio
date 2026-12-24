@@ -56,7 +56,7 @@ test("navigation updates the document and exposes a skip target", () => {
     screen.getByRole("link", { name: "Project details for CommentIQ" }),
   );
   expect(document.title).toMatch(/^CommentIQ/);
-  expect(meta.content).toContain("in-development");
+  expect(meta.content).toContain("ForgeHacks");
   meta.remove();
 });
 test("hackathons ask for dates and startup discussions accept an idea without a budget", () => {
@@ -200,17 +200,23 @@ test("catalogue uses current repositories, status labels and combined filters", 
   fireEvent.click(screen.getByText("Clear filters"));
   expect(screen.getAllByRole("article")).toHaveLength(17);
 });
-test("CommentIQ links to an in-development case study from the catalogue and About", () => {
+test("CommentIQ links to the ForgeHacks case study from the catalogue and About", () => {
   window.history.replaceState({}, "", "/projects");
   render(<App />);
   fireEvent.change(screen.getByLabelText("Technology"), {
     target: { value: "Gemini AI" },
   });
-  expect(screen.getByRole("article")).toHaveTextContent("In development");
+  expect(screen.getByRole("article")).toHaveTextContent(
+    "ForgeHacks submission completed · Prototype",
+  );
   fireEvent.click(
     screen.getByRole("link", { name: "Project details for CommentIQ" }),
   );
-  expect(screen.getByText(/96 passing backend/)).toBeVisible();
+  expect(screen.getByText(/154 automated test passes/)).toBeVisible();
+  expect(screen.getByText(/Watch the ForgeHacks demo/)).toHaveAttribute(
+    "href",
+    "https://youtu.be/NIYLmnUCRTQ",
+  );
   expect(screen.getByText("Planned work")).toBeVisible();
   fireEvent.click(screen.getByText("About"));
   fireEvent.click(screen.getByText(/Project details/));

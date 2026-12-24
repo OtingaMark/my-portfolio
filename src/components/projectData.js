@@ -17,6 +17,8 @@ import {
 
 export const commentIQ = {
   name: "CommentIQ",
+  maturity: "Prototype",
+  demo: "https://youtu.be/NIYLmnUCRTQ",
   repo: "CommentIQ",
   icon: MessageCircle,
   category: "Artificial Intelligence / NLP",
@@ -27,6 +29,11 @@ export const commentIQ = {
     "Python",
     "Pydantic",
     "Gemini AI",
+    "JavaScript",
+    "CSS",
+    "Lucide React",
+    "pytest",
+    "Playwright",
     "YouTube Data API v3",
   ],
   summary:
@@ -110,9 +117,12 @@ export const groups = [
     ],
   },
   {
+    label: "ForgeHacks submission completed",
+    projects: [commentIQ],
+  },
+  {
     label: "In development",
     projects: [
-      commentIQ,
       {
         name: "Kifuko",
         category: "Backend",
