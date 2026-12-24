@@ -52,7 +52,7 @@ const descriptions = {
   "/skills":
     "Explore Mark Otinga’s technical skills across software engineering, machine learning, testing and systems administration.",
   "/experience":
-    "Review Mark Otinga’s Forage certificate, job simulations, coursework and Shipaton project.",
+    "Review Mark Otinga’s Walmart Global Tech and startup simulations on Forage, coursework and Shipaton project.",
   "/tafutaworks":
     "Discover TafutaWorks, an independent media initiative covering emerging technology, startups and opportunities for students and builders.",
   "/collaborate":

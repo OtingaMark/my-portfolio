@@ -36,7 +36,11 @@ test("activity fails gracefully and caches verified pushes after retry", async (
 test("both public downloads contain PDF data", () => {
   const fs = require("fs");
   const path = require("path");
-  for (const name of ["Mark-Otinga-CV.pdf", "Forage-Startup-Simulation.pdf"]) {
+  for (const name of [
+    "Mark-Otinga-CV.pdf",
+    "Forage-Startup-Simulation.pdf",
+    "Walmart-Advanced-Software-Engineering.pdf",
+  ]) {
     const data = fs.readFileSync(path.join(process.cwd(), "public", name));
     expect(data.subarray(0, 5).toString()).toBe("%PDF-");
   }
@@ -87,11 +91,17 @@ test("TafutaWorks supports submissions and partnership enquiries", () => {
     "TafutaWorks partnership",
   );
 });
-test("Experience links the Forage startup simulation to its certificate", () => {
+test("Walmart and startup simulations have separate Forage certificates", () => {
   window.history.replaceState({}, "", "/experience");
   render(<App />);
   expect(screen.getByAltText(/Forage certificate of completion/)).toBeVisible();
-  expect(screen.getByText("23 December 2026")).toBeVisible();
+  expect(screen.getAllByText("23 December 2026")).toHaveLength(2);
+  expect(
+    screen.getByRole("link", { name: /View Walmart certificate/ }),
+  ).toHaveAttribute("href", "/Walmart-Advanced-Software-Engineering.pdf");
+  expect(
+    screen.getByRole("link", { name: /Download Advanced Software/ }),
+  ).toHaveAttribute("download");
   expect(
     screen.getByRole("link", { name: /View Forage certificate/ }),
   ).toHaveAttribute("href", "/Forage-Startup-Simulation.pdf");
