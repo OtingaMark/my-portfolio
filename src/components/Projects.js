@@ -29,7 +29,8 @@ const filters = {
   "Web Development": (p) => p.category === "Web" || p.repo === "CommentIQ",
   "Mobile Development": (p) => p.category === "Mobile",
   "Experiments & Coursework": (p) =>
-    !["Completed", "In development"].includes(p.status),
+    p.status === "Coursework and technical exercises" ||
+    p.status === "Experiments and archived work",
 };
 const categories = Object.keys(filters);
 const technologies = [...new Set(all.flatMap((item) => item.stack))].sort(
@@ -55,6 +56,8 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
         ({
           name,
           status,
+          maturity,
+          demo,
           category,
           stack,
           summary,
@@ -72,7 +75,11 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
             <Heading>
               <Link to={path}>{name}</Link>
             </Heading>
-            {["Completed", "In development"].includes(status) ? (
+            {maturity ? (
+              <strong className="project-status">
+                {status} · {maturity}
+              </strong>
+            ) : ["Completed", "In development"].includes(status) ? (
               <strong className="project-status">{status}</strong>
             ) : (
               <small>
@@ -97,6 +104,7 @@ export function Cards({ items = featured, heading: Heading = "h3" }) {
             </Link>
 
             <div className="sources">
+              {demo && <a href={demo}>Watch demo ↗</a>}
               <Source
                 name={name}
                 repo={repo}

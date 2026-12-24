@@ -40,19 +40,19 @@ export const pages = {
 };
 const descriptions = {
   "/building":
-    "Work in progress on CommentIQ, Kifuko and TafutaWorks, with recent public GitHub activity.",
+    "Current work on Kifuko and TafutaWorks, with recent public GitHub activity.",
   ...Object.fromEntries(projects.map((p) => [p.path, p.summary])),
   "/": "Mark Otinga, software developer and Informatics and Computer Science student at Strathmore University. Explore software, AI and quality assurance projects.",
   "/about":
-    "Learn about Mark Otinga’s education, interests and current work on CommentIQ and Kifuko.",
+    "Learn about Mark Otinga’s education, interests and the CommentIQ submission and current work on Kifuko.",
   "/projects":
     "Browse Mark Otinga’s web, mobile and AI projects by category and technology, with code and design previews.",
   "/projects/commentiq":
-    "Explore CommentIQ, an in-development React and FastAPI tool for evidence-backed creator briefings from YouTube comments.",
+    "CommentIQ is a creator feedback prototype submitted to ForgeHacks in the Open Innovation track. Watch the demo and explore its architecture.",
   "/skills":
     "Explore Mark Otinga’s technical skills across software engineering, machine learning, testing and systems administration.",
   "/experience":
-    "Review Mark Otinga’s Forage certificate, job simulations, coursework and Shipaton project.",
+    "Review Mark Otinga’s Walmart Global Tech and startup simulations on Forage, coursework and Shipaton project.",
   "/tafutaworks":
     "Discover TafutaWorks, an independent media initiative covering emerging technology, startups and opportunities for students and builders.",
   "/collaborate":

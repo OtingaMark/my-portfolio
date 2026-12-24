@@ -53,12 +53,12 @@ export default function Home() {
             <span>.</span>
           </h1>
           <p>
-            I build backend systems and full-stack apps. Right now I’m exploring
-            how AI can help creators find the questions buried in their
-            comments.
+            I build backend systems and full-stack apps. I recently submitted
+            CommentIQ to ForgeHacks. My current focus is Kifuko, a .NET project
+            for organising savings by goal.
           </p>
-          <Link className="currently" to="/projects/commentiq">
-            In development / CommentIQ →
+          <Link className="currently" to="/projects/kifuko">
+            Currently building / Kifuko →
           </Link>
           <div className="actions">
             <Link className="primary-button" to="/projects">

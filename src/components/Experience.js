@@ -1,4 +1,25 @@
 import certificate from "../assets/forage.jpg";
+import walmart from "../assets/walmart-forage.jpg";
+const certificates = [
+  {
+    issuer: "Walmart Global Tech · Forage",
+    title: "Advanced Software Engineering Job Simulation",
+    label: "Walmart",
+    preview: walmart,
+    pdf: "/Walmart-Advanced-Software-Engineering.pdf",
+    summary:
+      "I completed practical tasks in advanced data structures, software architecture, relational database design and data munging.",
+  },
+  {
+    issuer: "Forage",
+    title: "Working as a Software Engineer at a Start Up Job Simulation",
+    label: "Forage",
+    preview: certificate,
+    pdf: "/Forage-Startup-Simulation.pdf",
+    summary:
+      "I updated the frontend in response to feedback, changed the backend to support new features and analysed the latest feature releases.",
+  },
+];
 const entries = [
   [
     "December 21, 2026",
@@ -36,40 +57,44 @@ export default function Experience() {
         2028.
       </p>
       <h2>Certifications &amp; Professional Development</h2>
-      <article className="credential">
-        <a
-          href="/Forage-Startup-Simulation.pdf"
-          aria-label="Open original certificate PDF"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <img
-            src={certificate}
-            loading="lazy"
-            width="1053"
-            height="745"
-            alt="Forage certificate of completion for Mark Otinga"
-          />
-        </a>
-        <div>
-          <small>
-            Forage · <time dateTime="2026-12-23">23 December 2026</time>
-          </small>
-          <h3>Working as a Software Engineer at a Start Up Job Simulation</h3>
-          <p>
-            I updated the frontend in response to feedback, changed the backend
-            to support new features and analysed the latest feature releases.
-          </p>
+      {certificates.map(({ issuer, title, label, preview, pdf, summary }) => (
+        <article className="credential" key={pdf}>
           <a
-            className="primary-button"
-            href="/Forage-Startup-Simulation.pdf"
+            href={pdf}
+            aria-label={"Open " + title + " PDF"}
             target="_blank"
             rel="noreferrer"
           >
-            View Forage certificate (PDF) ↗
+            <img
+              src={preview}
+              loading="lazy"
+              width="1053"
+              height="745"
+              alt={label + " certificate of completion for Mark Otinga"}
+            />
           </a>
-        </div>
-      </article>
+          <div>
+            <small>
+              {issuer} · <time dateTime="2026-12-23">23 December 2026</time>
+            </small>
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <div className="actions">
+              <a
+                className="primary-button"
+                href={pdf}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View {label} certificate (PDF) ↗
+              </a>
+              <a download href={pdf} aria-label={"Download " + title}>
+                Download ↓
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
       <h2>Simulations and coursework</h2>
       <div className="timeline">
         {entries.map(([date, name, title, text]) => (

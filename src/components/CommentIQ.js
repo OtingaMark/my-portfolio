@@ -10,8 +10,26 @@ export default function CommentIQ() {
       <h1>
         Comment<span>IQ</span>
       </h1>
-      <small>In development · Started 22 December 2026</small>
+      <header className="submission">
+        <strong>ForgeHacks submission completed</strong>
+        <span>December 2026 · Open Innovation</span>
+        <small>Product maturity / {commentIQ.maturity}</small>
+      </header>
+      <h2>
+        Understand your audience. Improve what you create. Discover what to
+        create next.
+      </h2>
       <p className="lead">{commentIQ.summary}</p>
+      <div className="actions">
+        <a className="primary-button" href={commentIQ.demo}>
+          Watch the ForgeHacks demo ↗
+        </a>
+        <a href="https://github.com/OtingaMark/CommentIQ">Repository ↗</a>
+      </div>
+      <p>
+        The recorded walkthrough uses synthetic comments with Gemini disabled.
+        There is no publicly hosted application.
+      </p>
       <figure className="iq-screen">
         <ProjectPreview repo="CommentIQ" name="CommentIQ" />
         <figcaption>
@@ -29,9 +47,9 @@ export default function CommentIQ() {
           </p>
           <h2>From comments to decisions</h2>
           <p>
-            I’m building a workflow that groups related feedback into a
-            briefing. Creators can trace a finding back to the original comments
-            before deciding what deserves a reply or a new video.
+            I built a workflow that groups related feedback into a briefing.
+            Creators can trace a finding back to the original comments before
+            deciding what deserves a reply or a new video.
           </p>
         </div>
         <img
@@ -55,9 +73,10 @@ export default function CommentIQ() {
           and separates useful criticism from abuse.
         </li>
         <li>
-          <strong>Check the evidence.</strong> Audience summaries highlight
-          repeated questions, requests and content opportunities. Each briefing
-          links findings to supporting comments.
+          <strong>Check the evidence.</strong> The briefing groups appreciation,
+          improvements, community care and audience questions. Summaries
+          highlight repeated questions, requests and content opportunities. Each
+          briefing links findings to supporting comments.
         </li>
         <li>
           <strong>Follow up.</strong> Creators can edit and copy suggested
@@ -70,27 +89,41 @@ export default function CommentIQ() {
           <h2>Technology and architecture</h2>
           <p>
             A React dashboard built with Vite calls a Python FastAPI service.
-            Pydantic validates comment batches and response data. The backend
-            handles YouTube Data API v3 imports and optional Gemini requests.
-            There’s no persistent database. Reloading clears follow-up
-            decisions.
+            Pydantic validates comment batches and response data. The interface
+            uses JavaScript, CSS and Lucide React. The backend handles YouTube
+            Data API v3 imports and optional Gemini requests. There’s no
+            persistent database. Reloading clears follow-up decisions.
           </p>
         </div>
         <div>
-          <h2>Development progress</h2>
+          <h2>Development report</h2>
           <p>
-            The December reliability sprint reported 96 passing backend tests
-            and 20 passing frontend tests. I verified both counts on{" "}
-            <a href="https://github.com/OtingaMark/CommentIQ/commit/faea59bdd43c6abd185288502197aae18696293f">
-              the published revision
-            </a>
-            . The build supports controlled creator walkthroughs. Unrestricted
-            public deployment still needs authentication, per-user quotas and
-            safeguards for logs and access.
+            The{" "}
+            <a href="https://github.com/OtingaMark/CommentIQ/blob/ae4ea3f31900b88d5a6949ea060d6b39e3acab20/DEVELOPMENT_LOG.md">
+              23 December readiness report
+            </a>{" "}
+            recorded <strong>154 automated test passes</strong>. These are the
+            project team’s recorded results for that build.
+          </p>
+          <ul className="steps">
+            <li>99 backend tests (pytest)</li>
+            <li>23 frontend tests</li>
+            <li>32 Playwright browser tests</li>
+          </ul>
+          <p>
+            The report also recorded a successful production build, HTTP 200 for
+            the local frontend and API health check, and passing CORS checks.
           </p>
         </div>
       </div>
-      <h2>Keeping a finding tied to its source</h2>
+      <h2>Where viewers disagree</h2>
+      <p>
+        If some people find the audio too quiet while others find it too loud, a
+        single sentiment score hides both issues. CommentIQ preserves each view
+        with its own supporting comments. Unresolved classifications stay
+        visible instead of being forced into a category.
+      </p>
+      <h2>Classification integrity and privacy</h2>
       <p>
         I use stable comment IDs to reconcile Gemini results with the submitted
         batch. If an ID is missing or unexpected, the service can flag
@@ -99,10 +132,23 @@ export default function CommentIQ() {
         sending anything to Gemini.
       </p>
       <p>
+        Input validation, request limits and bounded YouTube pagination
+        constrain imports. The server keeps keys private and requires an
+        explicit choice for each Gemini analysis.
+      </p>
+      <p>
         The Audience Promise Ledger is a session-based prototype. It records a
         creator’s follow-up decision and what they did. Marking a finding
         addressed says nothing about whether the audience’s problem was
         resolved.
+      </p>
+      <h2>Prototype limits</h2>
+      <p>
+        The current build supports controlled walkthroughs with English
+        comments. Topic discovery uses conservative rules. Live YouTube imports
+        and Google Gemini API processing both need further verification. Public
+        access would also need authentication, per-user quotas and protected
+        logs.
       </p>
       <h2>Planned work</h2>
       <p className="lead">

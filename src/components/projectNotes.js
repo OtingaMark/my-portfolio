@@ -39,7 +39,7 @@ export const notes = {
     decision:
       "Each Pocket owns its decimal balance. Deposits and withdrawals reject nonpositive amounts. Withdrawals also reject an overdraft. PocketManager checks both pockets, available funds and destination capacity before withdrawing and depositing.",
     limit:
-      "The current .NET implementation holds pockets in a case-insensitive dictionary in memory. It returns PocketOperationResult values for failures. Durable storage and real payment processing are outside this build.",
+      "The current .NET implementation holds pockets in a case-insensitive dictionary in memory. It returns PocketOperationResult values for failures. Balances disappear when the program exits. This is a development project with no banking or payment services.",
   },
   "CommBank-Web": {
     goal: "The simulation asked me to change an existing goal tracker while keeping the client and server in agreement.",

@@ -33,10 +33,14 @@ test("activity fails gracefully and caches verified pushes after retry", async (
     global.fetch = original;
   }
 });
-test("both public downloads contain PDF data", () => {
+test("all public downloads contain PDF data", () => {
   const fs = require("fs");
   const path = require("path");
-  for (const name of ["Mark-Otinga-CV.pdf", "Forage-Startup-Simulation.pdf"]) {
+  for (const name of [
+    "Mark-Otinga-CV.pdf",
+    "Forage-Startup-Simulation.pdf",
+    "Walmart-Advanced-Software-Engineering.pdf",
+  ]) {
     const data = fs.readFileSync(path.join(process.cwd(), "public", name));
     expect(data.subarray(0, 5).toString()).toBe("%PDF-");
   }
@@ -56,7 +60,7 @@ test("navigation updates the document and exposes a skip target", () => {
     screen.getByRole("link", { name: "Project details for CommentIQ" }),
   );
   expect(document.title).toMatch(/^CommentIQ/);
-  expect(meta.content).toContain("in-development");
+  expect(meta.content).toContain("ForgeHacks");
   meta.remove();
 });
 test("hackathons ask for dates and startup discussions accept an idea without a budget", () => {
@@ -87,11 +91,17 @@ test("TafutaWorks supports submissions and partnership enquiries", () => {
     "TafutaWorks partnership",
   );
 });
-test("Experience links the Forage startup simulation to its certificate", () => {
+test("Walmart and startup simulations have separate Forage certificates", () => {
   window.history.replaceState({}, "", "/experience");
   render(<App />);
   expect(screen.getByAltText(/Forage certificate of completion/)).toBeVisible();
-  expect(screen.getByText("23 December 2026")).toBeVisible();
+  expect(screen.getAllByText("23 December 2026")).toHaveLength(2);
+  expect(
+    screen.getByRole("link", { name: /View Walmart certificate/ }),
+  ).toHaveAttribute("href", "/Walmart-Advanced-Software-Engineering.pdf");
+  expect(
+    screen.getByRole("link", { name: /Download Advanced Software/ }),
+  ).toHaveAttribute("download");
   expect(
     screen.getByRole("link", { name: /View Forage certificate/ }),
   ).toHaveAttribute("href", "/Forage-Startup-Simulation.pdf");
@@ -200,17 +210,23 @@ test("catalogue uses current repositories, status labels and combined filters", 
   fireEvent.click(screen.getByText("Clear filters"));
   expect(screen.getAllByRole("article")).toHaveLength(17);
 });
-test("CommentIQ links to an in-development case study from the catalogue and About", () => {
+test("CommentIQ links to the ForgeHacks case study from the catalogue and About", () => {
   window.history.replaceState({}, "", "/projects");
   render(<App />);
   fireEvent.change(screen.getByLabelText("Technology"), {
     target: { value: "Gemini AI" },
   });
-  expect(screen.getByRole("article")).toHaveTextContent("In development");
+  expect(screen.getByRole("article")).toHaveTextContent(
+    "ForgeHacks submission completed · Prototype",
+  );
   fireEvent.click(
     screen.getByRole("link", { name: "Project details for CommentIQ" }),
   );
-  expect(screen.getByText(/96 passing backend/)).toBeVisible();
+  expect(screen.getByText(/154 automated test passes/)).toBeVisible();
+  expect(screen.getByText(/Watch the ForgeHacks demo/)).toHaveAttribute(
+    "href",
+    "https://youtu.be/NIYLmnUCRTQ",
+  );
   expect(screen.getByText("Planned work")).toBeVisible();
   fireEvent.click(screen.getByText("About"));
   fireEvent.click(screen.getByText(/Project details/));
@@ -278,4 +294,18 @@ test("graphics controller follows the original story clock", () => {
   render(<App />);
   fireEvent.change(screen.getByRole("slider"), { target: { value: "115" } });
   expect(screen.getByText(/37.5s/)).toBeVisible();
+});
+
+test("the journal leads to Kifuko and distinguishes the unit test from console scenarios", () => {
+  window.history.replaceState({}, "", "/building");
+  render(<App />);
+  expect(screen.getByText(/Current engineering focus/)).toBeVisible();
+  expect(screen.queryByText("CommentIQ")).toBeNull();
+  fireEvent.click(screen.getByText("Read the case study →"));
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Kifuko");
+  expect(screen.getByText("xUnit test")).toHaveAttribute(
+    "href",
+    expect.stringContaining("UnitTest1.cs"),
+  );
+  expect(screen.getByText("Proposed next steps")).toBeVisible();
 });

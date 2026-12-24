@@ -21,8 +21,8 @@ The public activity feed only requests GitHub after a visitor clicks. Successful
 src/App.js handles routing, titles and page descriptions. Shared styles live in src/App.css. Edit pages in src/components. Update project groups, categories and technologies in projectData.js. ProjectPreview.js maps featured repositories to local images for Home and Projects.
 
 - The SkillX board comes from development2/images/image1.jpeg. HealthAware uses the saved feature importance output of CatBoost_Final.ipynb. ConnectU and Kifuko show excerpts from PeerMatchingController.php and PocketManager.cs.
-- CommentIQ shows the actual local React workspace using synthetic data, alongside a workflow diagram. ChickenVillage-3D uses the timing table from CinematicController.cpp. Its dedicated page is /projects/commentiq. Keep its development status, implementation notes and reported test counts aligned with the CommentIQ development log. The portfolio never calls the analysis API.
-- Experience links to public/Forage-Startup-Simulation.pdf. The CV is public/Mark-Otinga-CV.pdf. Treat both as public downloads and review replacements before committing.
+- CommentIQ shows the actual local React workspace using synthetic data, alongside a workflow diagram. ChickenVillage-3D uses the timing table from CinematicController.cpp. The /projects/commentiq case study distinguishes a completed ForgeHacks submission from a prototype and cites the December 2026 development report. The portfolio never calls the analysis API.
+- Experience links separately to public/Walmart-Advanced-Software-Engineering.pdf and public/Forage-Startup-Simulation.pdf. The CV is public/Mark-Otinga-CV.pdf. Treat these as public downloads and review replacements before committing.
 - TafutaWorks links to the initiative’s YouTube channel and offers an email submission or a prefilled partnership enquiry.
 
 ## Release checks
