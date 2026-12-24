@@ -60,7 +60,7 @@ export default function About() {
           <Link to={commentIQ.path}>Project details →</Link>
         </article>
         <article className="building">
-          <small>In development · Backend</small>
+          <small>Current focus · In development</small>
           <h3>Kifuko</h3>
           <p>
             I’m building a C# and .NET savings app where each goal gets its own
@@ -68,6 +68,7 @@ export default function About() {
             input and transfers between pockets.
           </p>
           <div className="actions">
+            <Link to="/projects/kifuko">Kifuko case study →</Link>
             <a href="https://github.com/OtingaMark/Kifuko">
               Explore the code ↗
             </a>

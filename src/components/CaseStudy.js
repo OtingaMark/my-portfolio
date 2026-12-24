@@ -1,3 +1,4 @@
+import KifukoProgress from "./KifukoProgress";
 import Cinematic from "./Cinematic";
 import ModelResults from "./ModelResults";
 import { Link } from "react-router-dom";
@@ -78,6 +79,7 @@ export default function CaseStudy({ project }) {
               <p>{limit}</p>
             </>
           )}
+          {repo === "Kifuko" && <KifukoProgress />}
         </div>
       </div>
       <div className="row case-next">

@@ -130,9 +130,9 @@ export const groups = [
         repo: "Kifuko",
         icon: Wallet,
         summary:
-          "A smart savings app that separates money into named pockets for different goals.",
+          "A C# and .NET console app for organising savings by goal. Named pockets keep an emergency fund separate from everyday spending.",
         detail:
-          "I implemented named pockets and tested creation with valid and empty names. The pocket manager also checks transfers and returns the result so the caller can handle a rejected request.",
+          "I built a Pocket model for balance changes and a PocketManager service for creating, finding and listing goals. I separated the outcome of each operation from the console text so callers can handle errors directly.",
       },
     ],
   },

@@ -1,3 +1,4 @@
+import KifukoProgress from "./KifukoProgress";
 import { Link } from "react-router-dom";
 import Activity from "./Activity";
 import { projects } from "./projectData";
@@ -6,11 +7,15 @@ const updates = {
   Kifuko:
     "I added checks for insufficient funds and destination capacity before money moves between named pockets.",
 };
-export function WorkList() {
+export function WorkList({ excludeFocus = false }) {
   return (
     <div className="work-list">
       {projects
-        .filter((p) => p.status === "In development")
+        .filter(
+          (p) =>
+            p.status === "In development" &&
+            !(excludeFocus && p.repo === "Kifuko"),
+        )
         .map((p) => (
           <div key={p.repo}>
             <div>
@@ -53,8 +58,9 @@ export default function Building() {
     <section>
       <small>Development journal</small>
       <h1>Currently Building</h1>
-      <h2>Active projects and initiatives</h2>
-      <WorkList />
+      <KifukoProgress journal />
+      <h2>Independent work</h2>
+      <WorkList excludeFocus />
       <Activity />
     </section>
   );

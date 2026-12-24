@@ -33,7 +33,7 @@ test("activity fails gracefully and caches verified pushes after retry", async (
     global.fetch = original;
   }
 });
-test("both public downloads contain PDF data", () => {
+test("all public downloads contain PDF data", () => {
   const fs = require("fs");
   const path = require("path");
   for (const name of [
@@ -294,4 +294,18 @@ test("graphics controller follows the original story clock", () => {
   render(<App />);
   fireEvent.change(screen.getByRole("slider"), { target: { value: "115" } });
   expect(screen.getByText(/37.5s/)).toBeVisible();
+});
+
+test("the journal leads to Kifuko and distinguishes the unit test from console scenarios", () => {
+  window.history.replaceState({}, "", "/building");
+  render(<App />);
+  expect(screen.getByText(/Current engineering focus/)).toBeVisible();
+  expect(screen.queryByText("CommentIQ")).toBeNull();
+  fireEvent.click(screen.getByText("Read the case study →"));
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Kifuko");
+  expect(screen.getByText("xUnit test")).toHaveAttribute(
+    "href",
+    expect.stringContaining("UnitTest1.cs"),
+  );
+  expect(screen.getByText("Proposed next steps")).toBeVisible();
 });
